@@ -28,6 +28,7 @@
   "areaServed": "Jeju Island, South Korea",
   "knowsLanguage": ["en", "es"],
   "sameAs": [
+    "https://instagram.com/soraya.jeju",
     "https://instagram.com/vamosajeju",
     "https://vamosajeju.com"
   ],
@@ -360,10 +361,12 @@
   .voice p {
     margin: 0 0 16px; font-size: 15.5px; line-height: 1.72; color: var(--text);
   }
-  .voice .quote-mark {
-    font-family: "Noto Serif", serif; font-size: 40px; line-height: 0.6;
+  .voice::before {
+    content: "\201C"; font-family: "Noto Serif", serif; font-size: 40px; line-height: 0.6;
     color: var(--accent); display: block; margin-bottom: 6px;
   }
+  .voices-sec.founding-voices { background: #F1E8DA; } /* Sand mixed into Buckwheat, so small Tangerine-text stays above 4.5:1 */
+  .founding-voices .voice { border-color: transparent; }
   .voice .who {
     display: block; font-style: normal;
     font-size: 13px; font-weight: 700; color: var(--primary); letter-spacing: 0.02em;
@@ -1021,6 +1024,9 @@
   .pc-price span { display: block; font-family: "Noto Sans", sans-serif; font-size: 13px; font-weight: 400; color: var(--text-muted); margin-top: 2px; }
   .pc-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 18px; margin-top: 18px; }
   .pc-price .pc-save { display: inline-block; margin-top: 10px; padding: 6px 12px; border-radius: 10px; background: var(--sand); color: var(--soil); font-weight: 600; line-height: 1.45; }
+  .book-alt { margin-top: 10px; font-size: 13.5px; color: var(--text-muted); }
+  .book-alt a { color: var(--accent-deep); font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
+  .dep-book { display: flex; flex-direction: column; align-items: flex-start; }
   .pc-more { font-size: 14.5px; font-weight: 600; color: var(--soil); text-decoration: underline; text-decoration-color: var(--tangerine); text-decoration-thickness: 2px; text-underline-offset: 4px; }
   .tabs-wrap { text-align: center; margin: 44px 0 36px; }
   .tabs-label { font-size: 14px; color: var(--text-muted); margin-bottom: 4px; }
@@ -1083,20 +1089,14 @@
   body:not(.pilot-closed) .after-pilot { display: none !important; }
 </style>
 </head>
-<!-- Founding Guests applications closed 2026-09-28. Remove "pilot-closed" to bring the pilot blocks back. -->
+<!-- The Founding Guests pilot ran 29-31 October 2026. Its blocks were removed from the page on 2026-12-15 (see git history). -->
 <body class="pilot-closed">
 
-<!-- ============ FOUNDING GUESTS PROMO BAR ============ -->
-<a href="#apply" class="promo-bar pilot-only" data-pick="Founding Guests · Oct 29-31 pilot">
-  <span class="promo-tag">Founding Guests</span>
-  <span class="promo-text">Our first pilot retreat · Oct 29-31, 2026 · 9 places at <b>$100</b><span class="promo-was"> (usually $1,090)</span></span>
-  <span class="promo-cta">Apply now →</span>
-</a>
-
+<!-- ============ PROMO BAR ============ -->
 <a href="#5-days" class="promo-bar after-pilot">
   <span class="promo-tag">New dates</span>
-  <span class="promo-text">5 Days, 14-18 June 2027, <b>open for booking</b></span>
-  <span class="promo-cta">See the days →</span>
+  <span class="promo-text">5 Days with the sea women, 14 to 18 June 2027. <b>$2,190</b>, or $1,971 each for two</span>
+  <span class="promo-cta">Book now →</span>
 </a>
 
 <!-- ============ TOP BAR ============ -->
@@ -1108,8 +1108,7 @@
       <button data-tab="still">5 Days</button>
       <button data-tab="deep">7 Days</button>
     </nav>
-    <a href="#apply" class="nav-cta pilot-only">Apply</a>
-    <a href="#retreats" class="nav-cta after-pilot">Book</a>
+    <a href="#5-days" class="nav-cta after-pilot" data-book="still">Book</a>
   </div>
 </header>
 
@@ -1123,10 +1122,8 @@
     <div class="hero-side">
       <p class="sub">Jeju's free-diving grandmothers have harvested the sea by breath alone for generations. Slow days in their village, at the pace they set. <em>No diving required.</em></p>
       <div class="hero-actions">
-        <a href="#founding" class="btn btn-line pilot-only">See the three days</a>
-        <a href="#apply" class="btn btn-dark pilot-only" data-pick="Founding Guests · Oct 29-31 pilot">Apply as a founding guest</a>
+        <a href="#5-days" class="btn btn-dark after-pilot">Book 5 Days, June 2027</a>
         <a href="#retreats" class="btn btn-line after-pilot">See what we run</a>
-        <a href="#5-days" class="btn btn-dark after-pilot">5 Days, June 2027</a>
         <a href="#retreats" class="btn-arrow" aria-label="See the retreats"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
       </div>
     </div>
@@ -1147,143 +1144,11 @@
   </div>
 </section>
 
-<!-- ============ FOUNDING GUESTS ============ -->
-<section class="founding pilot-only" id="founding">
-  <div class="wrap">
-    <div class="founding-card">
-      <div class="founding-top">
-        <span class="founding-eyebrow">Founding Guests · Pilot Cohort</span>
-        <h2>Be one of our first nine guests</h2>
-        <p>This is the first time I'm running it, and I am with you for all three days. Nine people, three days, and what I want back is your honest opinion of what worked and what didn't. The $100 is possible because I was selected for the Korea Tourism Organization's tourism venture programme, and their grant covers the rest.</p>
-      </div>
-
-      <div class="founding-stats">
-        <div class="founding-stat">
-          <span class="fn">Oct 29-31</span>
-          <span class="fl">2026 · Thu to Sat, 2 nights</span>
-        </div>
-        <div class="founding-stat">
-          <span class="fn price">$100<span class="strike">usually $1,090</span></span>
-          <span class="fl">Founding rate</span>
-          <span class="fnote">Korea Tourism Organization grant</span>
-        </div>
-        <div class="founding-stat">
-          <span class="fn">9</span>
-          <span class="fl">Places · solo welcome</span>
-        </div>
-        <div class="founding-stat">
-          <span class="fn">By hand</span>
-          <span class="fl">Soraya reads every application</span>
-        </div>
-      </div>
-
-      <div class="founding-body">
-        <div class="founding-flow">
-          <div class="founding-day">
-            <img class="fday-photo" src="images/founding-day1.jpg" alt="Tea being poured at a tea ceremony table on Jeju" loading="lazy" />
-            <div class="fday">Day 1 · Thu</div>
-            <ul class="fday-list">
-              <li><b>Afternoon</b> we meet at Jeju Airport, then a tea ceremony class to slow the day down</li>
-              <li><b>Evening</b> Haenyeo's Kitchen in Jongdal: a theatre-dinner where the sea women tell their own story</li>
-              <li><b>Night</b> Chuidasun, on the east of the island</li>
-            </ul>
-          </div>
-          <div class="founding-day">
-            <img class="fday-photo" src="images/founding-day2.jpg" alt="The haenyeo village day on Jeju" loading="lazy" />
-            <div class="fday">Day 2 · Fri</div>
-            <ul class="fday-list">
-              <li><b>Early</b> meditation and yoga at the hotel, both optional. Sleep in if you would rather. Then breakfast.</li>
-              <li><b>Morning</b> the Haenyeo Museum, with a tour in English</li>
-              <li><b>Afternoon</b> lunch, then the village cooperative at Yeongnak, and a sit-down interview with working haenyeo</li>
-              <li><b>Evening</b> dinner together</li>
-              <li><b>Night</b> WE Hotel, on the west of the island</li>
-            </ul>
-          </div>
-          <div class="founding-day">
-            <img class="fday-photo" src="images/founding-day3.jpg" alt="A temple stay on Jeju" loading="lazy" />
-            <div class="fday">Day 3 · Sat</div>
-            <ul class="fday-list">
-              <li><b>Early</b> a walk on your own if you feel like one, then breakfast</li>
-              <li><b>Morning</b> half a day at Baekjesa temple in Aewol: a walk through the grounds, and 108 bows, threading one bead at a time into a mala you keep. The bows are yours to skip.</li>
-              <li>A simple lunch with the monks, then tea with one of them and time to ask whatever you like</li>
-              <li><b>Afternoon</b> a closing circle, your honest thoughts on paper, a keepsake, and farewell</li>
-              <li><b>Ends</b> at Jeju Airport in the afternoon. Book departures after 4:30pm.</li>
-            </ul>
-          </div>
-        </div>
-        <p class="itinerary-note">These dates and the schedule above may still shift. The village keeps its own rhythm, and the weather, the tides, and the schedules of the haenyeo and the temple all have a say in it. If anything moves, I will tell you as early as I can.</p>
-
-        <div class="founding-includes">
-          <div class="inc-col">
-            <h4>Your $100 includes</h4>
-            <ul>
-              <li class="has-ico"><i class="ico ico-bed" aria-hidden="true"></i><span>2 nights' lodging, twin-share: Chuidasun on the east and WE Hotel on the west. The morning meditation and yoga come with the stay at Chuidasun.</span></li>
-              <li class="has-ico"><i class="ico ico-meals" aria-hidden="true"></i><span>6 meals: 2 dinners, one of them the Haenyeo's Kitchen theatre-dinner, 2 lunches including the temple lunch, and 2 breakfasts</span></li>
-              <li class="has-ico"><i class="ico ico-calendar" aria-hidden="true"></i><span>Every experience and entry: the tea ceremony, the Haenyeo Museum with an English tour, the village visit and haenyeo interview, and the temple half-day with your mala to take home</span></li>
-              <li class="has-ico"><i class="ico ico-transport" aria-hidden="true"></i><span>All local transport on Jeju during the retreat, and a keepsake</span></li>
-            </ul>
-          </div>
-          <div class="inc-col out">
-            <h4>Not included</h4>
-            <ul>
-              <li>Flights to and from Jeju, and café stops</li>
-              <li>Personal expenses</li>
-              <li>Travel insurance, which is required. Policies need your personal details, so each guest arranges their own before the retreat.</li>
-            </ul>
-          </div>
-        </div>
-
-        <div class="stay">
-          <h4>Where you'll stay</h4>
-
-          <div class="stay-row">
-            <div class="stay-head"><b>Chuidasun</b> <span>east coast · night one · twin-share</span></div>
-            <div class="stay-grid">
-              <img src="images/Chidasun1.jpg" alt="A room at Chuidasun with the sea at the window" loading="lazy" />
-              <img src="images/Chidasun2.jpg" alt="A tea table by the window at Chuidasun, looking out to the sea" loading="lazy" />
-              <img src="images/Chidasun3.jpg" alt="An interior at Chuidasun opening onto the garden" loading="lazy" />
-            </div>
-            <p class="itinerary-note" style="margin-top:8px;">The sea is at the window. The morning meditation and yoga come with the stay here.</p>
-          </div>
-
-          <div class="stay-row">
-            <div class="stay-head"><b>WE Hotel</b> <span>west · night two · twin-share</span></div>
-            <div class="stay-grid">
-              <img src="images/wehotel1.jpg" alt="A twin room at WE Hotel looking onto the forest" loading="lazy" />
-              <img src="images/wehotel2.jpg" alt="The glass atrium at WE Hotel" loading="lazy" />
-              <img src="images/wehotel3.jpg" alt="WE Hotel at dusk, set in the forest" loading="lazy" />
-            </div>
-            <p class="itinerary-note" style="margin-top:8px;">Forest on every side, for the night after the day in Yeongnak.</p>
-          </div>
-        </div>
-
-        <p class="founding-reassure"><b>No diving.</b> Any age, and you set your own pace. Solo travellers are welcome, and most people apply on their own. Land by early afternoon on Thursday 29 October. I send the meeting time and place once you're selected.</p>
-
-        <div class="founding-perks">
-          <h4>What founding guests receive</h4>
-          <ul>
-            <li>A standing invitation to the Sea Women Walk, free for you and a friend whenever you're back on Jeju</li>
-          </ul>
-        </div>
-
-        <div class="founding-cta">
-          <a href="#apply" class="btn-found" data-pick="Founding Guests · Oct 29-31 pilot">Apply as a founding guest →</a>
-          <a href="mailto:soraya@vamosajeju.com?subject=Question%20about%20the%20Founding%20Guests%20pilot%20(Oct%2029-31)" class="btn-ask">Have a question first? Email me</a>
-          <span class="deadline">Applications are <b>open now</b>. I read every one myself. Nine people spending three days together is a close thing, so I am picking this group carefully, and if I think these days are right for you I will write back <b>within 48 hours</b>. I cannot promise a reply to everyone. Nothing is charged while you wait to hear back. The $100 is settled once your place is confirmed. If the pilot fills before you reach us, we run again next spring.</span>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
-
 <!-- ============ PRODUCT PANELS ============ -->
 <main class="panels" id="retreats">
   <div class="wrap">
 
     <div class="journeys-intro" id="journeysIntro">
-      <span class="eyebrow pilot-only">The other three</span>
-      <h2 class="pilot-only">Beyond the founding pilot</h2>
-      <p class="pilot-only">The Founding Guests pilot is our focus right now. If you'd like to see the rest of what we offer, tap one below.</p>
       <span class="eyebrow after-pilot">What we run</span>
       <h2 class="after-pilot">Three ways to come</h2>
       <p class="after-pilot">A half-day walk, a five-day retreat, or a week on the Olle trail.</p>
@@ -1316,6 +1181,7 @@
             <a class="btn btn-dark" href="mailto:soraya@vamosajeju.com?subject=Booking%205%20Days%2C%2014-18%20June%202027" data-book="still">Book 5 Days</a>
             <a class="pc-more" href="#5-days" data-tab="still">See the five days</a>
           </div>
+          <p class="book-alt">Questions first? <a href="mailto:soraya@vamosajeju.com?subject=Question%20about%205%20Days%2C%2014-18%20June%202027">Email me.</a></p>
         </div>
       </article>
       <article class="prod-card">
@@ -1444,6 +1310,8 @@
           <span class="chip price">$2,190 / person</span>
         </div>
         <p class="prod-offer">The price is $2,190 per person, with a room of your own. Book with a friend and share a room, and you both get 10% off: $1,971 each. A 20% deposit holds your place, and the balance is due by 15 April 2027.</p>
+        <p class="prod-offer">Runs with 4 to 10 guests. You'll know by 15 March 2027 whether it runs, so please book flexible or refundable flights until then.</p>
+        <p class="prod-offer">The group leaves Jeju International Airport at 10:30 on Day 1, so please book a flight that lands by 10:00. If you arrive later, you will have to join the group on your own.</p>
         <p style="margin-top:12px; max-width:600px; color:rgba(60,45,30,0.75); font-size:14px; line-height:1.65;">No diving experience needed. On day 3 you go into the sea with the haenyeo, if the weather and the sea allow it.</p>
       </div>
 
@@ -1460,7 +1328,7 @@
             <div class="tl-item">
               <div class="tl-day">Day 1, Mon 14 June</div>
               <div class="tl-title">The sea women on stage</div>
-              <div class="tl-desc">We pick you up at Jeju Airport around 10:30 and head east. Lunch at Haenyeo's Kitchen in Jongdal, where the sea women tell their own story on stage before the meal. In the afternoon we check in at Chuidasun on the east coast, then dinner together. Night at Chuidasun.</div>
+              <div class="tl-desc">The group leaves Jeju International Airport at 10:30 and heads east. Lunch at Haenyeo's Kitchen in Jongdal, where the sea women tell their own story on stage before the meal. In the afternoon we check in at Chuidasun on the east coast, then dinner together. Night at Chuidasun.</div>
             </div>
             <div class="tl-item">
               <div class="tl-day">Day 2, Tue 15 June</div>
@@ -1470,7 +1338,7 @@
             <div class="tl-item">
               <div class="tl-day">Day 3, Wed 16 June</div>
               <div class="tl-title">In the sea with the haenyeo</div>
-              <div class="tl-desc">After breakfast you go into the sea with the haenyeo and see their work up close. This depends on the weather and the sea, and may not be possible on the day. Lunch together, then the afternoon is yours: more time in the water, or a wander through Seogwipo town. Dinner together, and a second night in Seogwipo.</div>
+              <div class="tl-desc">After breakfast you go into the sea with the haenyeo and see their work up close. This depends on the weather and the sea. If they rule it out, I rearrange the schedule. Lunch together, then the afternoon is yours: more time in the water, or a wander through Seogwipo town. Dinner together, and a second night in Seogwipo.</div>
             </div>
             <div class="tl-item">
               <div class="tl-day">Day 4, Thu 17 June</div>
@@ -1507,7 +1375,7 @@
                 <li><span class="tick" aria-hidden="true">·</span>Every meal: 4 breakfasts, 5 lunches including Haenyeo's Kitchen and the temple lunch, and 4 dinners together</li>
                 <li><span class="tick" aria-hidden="true">·</span>The Haenyeo's Kitchen show, the tea ceremony, morning yoga and meditation, the Haenyeo Museum, the Olle walk, water therapy at WE Hotel, and the half-day temple stay with your mala</li>
                 <li><span class="tick" aria-hidden="true">·</span>Time in the sea with working haenyeo, weather permitting, in Soraya's translation. They are paid properly for their time.</li>
-                <li><span class="tick" aria-hidden="true">·</span>Guiding in English, a private vehicle throughout, pickup at Jeju Airport around 10:30 on day 1 and drop-off on day 5</li>
+                <li><span class="tick" aria-hidden="true">·</span>Guiding in English, a private vehicle throughout, the group transfer from Jeju Airport at 10:30 on day 1 (land by 10:00) and the drop-off on day 5</li>
               </ul>
             </div>
             <div class="incl-card exc">
@@ -1556,11 +1424,14 @@
           <div class="dep-dates" style="margin-top:12px">
             <span class="date"><small>Dates</small>14-18 June 2027</span>
             <span class="date"><small>Group</small>4 to 10 guests</span>
-            <span class="date"><small>Flights</small>Land by about 10:30 AM on the 14th, leave after 4:30 PM on the 18th</span>
+            <span class="date"><small>Flights</small>Land by 10:00 AM on the 14th, leave after 4:30 PM on the 18th</span>
           </div>
-          <p class="dep-note">The retreat runs with four guests or more. I confirm it by 15 April 2027. If fewer than four have booked, I cancel it and you choose a full refund or a move to other dates.</p>
+          <p class="dep-note">The retreat runs with four guests or more. You'll know by 15 March 2027 whether it runs. If fewer than four have booked, I cancel the retreat and you choose a full refund of everything you paid, or a move to other dates.</p>
         </div>
-        <a href="mailto:soraya@vamosajeju.com?subject=Booking%205%20Days%2C%2014-18%20June%202027" data-book="still" class="btn-apply">Book 5 Days →</a>
+        <div class="dep-book">
+          <a href="mailto:soraya@vamosajeju.com?subject=Booking%205%20Days%2C%2014-18%20June%202027" data-book="still" class="btn-apply">Book 5 Days →</a>
+          <p class="book-alt">Questions first? <a href="mailto:soraya@vamosajeju.com?subject=Question%20about%205%20Days%2C%2014-18%20June%202027">Email me.</a></p>
+        </div>
       </div>
     </section>
 
@@ -1584,7 +1455,7 @@
             <div class="tl-item">
               <div class="tl-day">Day 1</div>
               <div class="tl-title">Arrival &amp; orientation</div>
-              <div class="tl-desc">Arrive in the afternoon and settle in, then an orientation evening at your guesthouse on the trail: a shared meal and a walk through the week ahead. Night at an Olle-trail guesthouse.</div>
+              <div class="tl-desc">We meet in the afternoon at a hotel in Jeju City and travel together to the trail, then an orientation evening at your guesthouse: a shared meal and a walk through the week ahead. Night at an Olle-trail guesthouse.</div>
             </div>
             <div class="tl-item">
               <div class="tl-day">Day 2</div>
@@ -1614,7 +1485,7 @@
             <div class="tl-item">
               <div class="tl-day">Day 7</div>
               <div class="tl-title">Half-day temple stay &amp; farewell</div>
-              <div class="tl-desc">A half day at the temple: a walk through the grounds, 108 bows threading a mala you keep, and a simple lunch with the monks. Tea and questions with one of them afterwards. A closing circle, and drop-off at Jeju Airport by 3:00 PM.</div>
+              <div class="tl-desc">A half day at the temple: a walk through the grounds, 108 bows threading a mala you keep, and a simple lunch with the monks. Tea and questions with one of them afterwards. A closing circle, and we finish back at the hotel in Jeju City.</div>
             </div>
           </div>
           <p class="itinerary-note">These dates and the schedule above may still shift. The village keeps its own rhythm, and the weather, the tides, and the schedules of the haenyeo and the temple all have a say in it. If anything moves, I will tell you as early as I can.</p>
@@ -1641,14 +1512,15 @@
                 <li><span class="tick" aria-hidden="true">·</span>Five Olle Trail sections, courses 7, 6, 1, 21, and 20</li>
                 <li><span class="tick" aria-hidden="true">·</span>Haenyeo's Kitchen, a sit-down interview with working haenyeo (paid properly for their time), the Haenyeo Museum, and Bam Bada Salon</li>
                 <li><span class="tick" aria-hidden="true">·</span>The half-day temple stay before departure</li>
-                <li><span class="tick" aria-hidden="true">·</span>All local transport &amp; guiding in English or Spanish</li>
+                <li><span class="tick" aria-hidden="true">·</span>All transport from the meeting hotel in Jeju City and back to it, and guiding in English or Spanish</li>
               </ul>
             </div>
             <div class="incl-card exc">
               <h4>✕ Not included</h4>
               <ul class="incl-list">
-                <li><span class="tick" aria-hidden="true">·</span>International flights</li>
-                <li><span class="tick" aria-hidden="true">·</span>Airport transfers &amp; insurance</li>
+                <li><span class="tick" aria-hidden="true">·</span>Flights to and from Jeju</li>
+                <li><span class="tick" aria-hidden="true">·</span>Airport transfers. We start and end at a hotel in Jeju City.</li>
+                <li><span class="tick" aria-hidden="true">·</span>Travel insurance, which is required</li>
               </ul>
             </div>
           </div>
@@ -1661,6 +1533,7 @@
           <div class="dep-dates" style="margin-top:12px">
             <span class="date"><small>Dates</small>24-30 November 2027</span>
             <span class="date"><small>Group size</small>Up to 10 guests</span>
+            <span class="date"><small>Meeting point</small>A hotel in Jeju City</span>
             <span class="date"><small>Pricing</small>On request</span>
           </div>
         </div>
@@ -1670,6 +1543,48 @@
 
   </div>
 </main>
+
+<!-- ============ FOUNDING RETREAT REVIEWS (pilot, 29-31 October 2026) ============ -->
+<section class="voices-sec founding-voices" id="retreat-reviews">
+  <div class="wrap">
+    <span class="eyebrow">The founding retreat, October 2026</span>
+    <h2 class="gallery-title">What our first retreat guests wrote</h2>
+    <p class="gallery-sub">Our founding group joined us for three days in October 2026. All nine would recommend it, scoring 9 or 10 out of 10. Most asked for more days, so 5 Days is what we built from their answers.</p>
+    <div class="voices-grid">
+
+      <blockquote class="voice">
+        <p>Meeting the haenyeo in a more intimate experience was amazing.</p>
+        <cite class="who">Hallie <span class="loc">USA</span></cite>
+      </blockquote>
+
+      <blockquote class="voice">
+        <p>I think that the 108 bows was a very profound moment of this trip, because I was very focused on the prayers being spoken, the bows, and being present.</p>
+        <cite class="who">Patrice <span class="loc">USA</span></cite>
+      </blockquote>
+
+      <blockquote class="voice">
+        <p>Meeting the elder haenyeo, talking to them and hearing and experiencing them. Feeling how they endured hard work, feeling the care for each other, and keeping humour and laughter.</p>
+        <cite class="who">Eun-Young <span class="loc">Germany</span></cite>
+      </blockquote>
+
+      <blockquote class="voice">
+        <p>I loved the moment with the haenyeo. It was genuine.</p>
+        <cite class="who">Andreia <span class="loc">Portugal</span></cite>
+      </blockquote>
+
+      <blockquote class="voice">
+        <p>The temple bows and session with the monk. It really touched my heart.</p>
+        <cite class="who">Sania <span class="loc">Malaysia</span></cite>
+      </blockquote>
+
+      <blockquote class="voice">
+        <p>Soraya explained everything really well.</p>
+        <cite class="who">Gyte <span class="loc">Lithuania</span></cite>
+      </blockquote>
+
+    </div>
+  </div>
+</section>
 
 <!-- ============ HOST ============ -->
 <section class="host-sec" id="host">
@@ -1750,7 +1665,7 @@
   <div class="wrap">
     <blockquote class="haenyeo-quote">
       <p>"Dive only as far as your own breath allows."</p>
-      <cite>— A Jeju haenyeo</cite>
+      <cite>A Jeju haenyeo</cite>
     </blockquote>
   </div>
 </section>
@@ -1789,44 +1704,38 @@
 <!-- ============ TESTIMONIALS ============ -->
 <section class="voices-sec" id="voices">
   <div class="wrap">
-    
-    <h2 class="gallery-title">Travelers on guiding with Soraya</h2>
-    <p class="gallery-sub">Reviews from people Soraya has guided across Korea.</p>
+    <span class="eyebrow">Day tours</span>
+    <h2 class="gallery-title">On tour with Soraya</h2>
+    <p class="gallery-sub">Reviews from day tours Soraya has guided across Korea, before the retreats began.</p>
     <div class="voices-grid">
 
       <blockquote class="voice">
-        <span class="quote-mark" aria-hidden="true">&ldquo;</span>
         <p>Soraya may be my favorite guide of all the tours I've done. She was knowledgeable, fun, and went above and beyond to make sure we were taken care of and had a good time. I would absolutely travel with her again.</p>
         <cite class="who">Rebecca <span class="loc">USA</span></cite>
       </blockquote>
 
       <blockquote class="voice">
-        <span class="quote-mark" aria-hidden="true">&ldquo;</span>
-        <p>Soraya was so tremendous — our trip wouldn't have been the same without her. A genuine ball of light, and I'm so grateful to have met her. A warm, well-rounded experience. 10/10 ⭐️</p>
+        <p>Soraya was so tremendous. Our trip wouldn't have been the same without her. A genuine ball of light, and I'm so grateful to have met her. A warm, well-rounded experience. 10/10 ⭐️</p>
         <cite class="who">Alyssa <span class="loc">USA</span></cite>
       </blockquote>
 
       <blockquote class="voice">
-        <span class="quote-mark" aria-hidden="true">&ldquo;</span>
-        <p>Our guide, Soraya, was great. She was knowledgeable, helpful, and could read the group really well — she always knew when we were tired or needed a break.</p>
+        <p>Our guide, Soraya, was great. She was knowledgeable, helpful, and could read the group really well. She always knew when we were tired or needed a break.</p>
         <cite class="who">Janell <span class="loc">USA</span></cite>
       </blockquote>
 
       <blockquote class="voice">
-        <span class="quote-mark" aria-hidden="true">&ldquo;</span>
         <p>Our host Soraya was so patient and lovely with everyone, and she made the whole experience joyful.</p>
         <cite class="who">Angelica <span class="loc">USA</span></cite>
       </blockquote>
 
       <blockquote class="voice">
-        <span class="quote-mark" aria-hidden="true">&ldquo;</span>
         <p>Soraya had the best food and shop recommendations and really understood the vibe of our group. I cannot recommend her enough.</p>
         <cite class="who">Samantha <span class="loc">Canada</span></cite>
       </blockquote>
 
       <blockquote class="voice">
-        <span class="quote-mark" aria-hidden="true">&ldquo;</span>
-        <p>Our tour guide, Soraya, is amazing and I hope to travel with her again — she made everything better.</p>
+        <p>Our tour guide, Soraya, is amazing and I hope to travel with her again. She made everything better.</p>
         <cite class="who">Brittany <span class="loc">USA</span></cite>
       </blockquote>
 
@@ -1848,12 +1757,17 @@
 
       <details class="faq-item">
         <summary>How does booking work, and do I pay now?</summary>
-        <div class="faq-a"><b>The Walk</b> books and pays instantly through Airbnb. <b>5 Days</b> (14-18 June 2027) is open for booking now: you pay a 20% deposit by card through WeTravel, our booking platform, and the balance by 15 April 2027. Or write to me first if you have questions. <b>7 Days</b> (24-30 November 2027) is priced on request, so it starts with an email.<span class="pilot-only"> For the Founding Guests pilot, applications are open now. Soraya writes back within 48 hours to the people she thinks the dates suit, and the payment link for the $100 follows once your place is confirmed. Nothing is charged before then.</span></div>
+        <div class="faq-a"><b>The Walk</b> books and pays instantly through Airbnb. <b>5 Days</b> (14-18 June 2027) is open for booking now. You <a href="#5-days" data-book="still">book online through WeTravel</a>, our booking platform, with a 20% deposit by card, and pay the balance by 15 April 2027. If you book after 15 April, you pay in full. Bookings close on 15 May 2027. Questions first? <a href="mailto:soraya@vamosajeju.com?subject=Question%20about%205%20Days%2C%2014-18%20June%202027">Email me.</a> <b>7 Days</b> (24-30 November 2027) is priced on request, so it starts with an email.</div>
       </details>
 
       <details class="faq-item">
         <summary>How do I get there, and where do we meet?</summary>
-        <div class="faq-a">Fly into Jeju International Airport (CJU). When you book, we send a full guidebook with the exact meeting point, how to get there, and everything you need to know.</div>
+        <div class="faq-a">Fly into Jeju International Airport (CJU). <b>5 Days</b> starts and ends at the airport. <b>7 Days</b> starts and ends at a hotel in Jeju City, and airport transfers are not included. When you book, we send a full guidebook with the exact meeting point, how to get there, and everything you need to know.</div>
+      </details>
+
+      <details class="faq-item">
+        <summary>What time should I arrive in Jeju?</summary>
+        <div class="faq-a">On <b>5 Days</b>, the group leaves Jeju International Airport at 10:30 on Day 1, so please book a flight that lands by 10:00. If you arrive later, you will have to join the group on your own. On the last day, book a flight that leaves after 4:30 PM. You'll know by 15 March 2027 whether the retreat runs, so please book flexible or refundable flights until then.</div>
       </details>
 
       <details class="faq-item">
@@ -1868,7 +1782,7 @@
 
       <details class="faq-item">
         <summary>How fit do I need to be? Is it difficult?</summary>
-        <div class="faq-a">Gentle to moderate. The longest walk on any day is about 1-2 hours, on flat ground, and you can sit any of it out. Tell me about any health, mobility, or medical needs when you book, so we can prepare and adapt.</div>
+        <div class="faq-a">Gentle to moderate. On 5 Days the longest walk is two to three hours on the Olle trail at an easy pace, and you can sit any of it out. 7 Days walks a full Olle trail course on most days, so it asks for more. Tell me about any health, mobility, or medical needs when you book, so we can prepare and adapt.</div>
       </details>
 
       <details class="faq-item">
@@ -1888,7 +1802,7 @@
 
       <details class="faq-item">
         <summary>Can I come on my own?</summary>
-        <div class="faq-a">The Walk runs as a small group and is booked on Airbnb; private walks are available on request. The retreats take a maximum of 10 guests. Solo travelers, couples, and friends are all welcome, and private group bookings (4–10 guests) can be arranged.</div>
+        <div class="faq-a">The Walk runs as a small group and is booked on Airbnb; private walks are available on request. The retreats take a maximum of 10 guests. Solo travelers, couples, and friends are all welcome, and private group bookings for 4 to 10 guests can be arranged.</div>
       </details>
 
       <details class="faq-item">
@@ -1898,13 +1812,13 @@
 
       <details class="faq-item">
         <summary>What is your cancellation &amp; refund policy?</summary>
-        <div class="faq-a"><span class="pilot-only"><b>The Founding Guests pilot</b> is $100, paid once your place is confirmed, and that payment is non-refundable. Nine places means one empty seat is a real loss, so please only confirm if you are sure of the dates. If something changes, tell me as early as you can and I will do what I can to fill the place.</span><span style="display:block;margin-top:10px;"><b>On the regular retreats</b>, a deposit secures your place and is non-refundable. On 5 Days the deposit is 20% of the price, and the balance is due by 15 April 2027. You can pass your place to someone else free of charge up to 14 days before the start. For the remaining balance: cancel <b>60+ days</b> before the start date for a full refund; <b>30–59 days</b>, 50% refunded; <b>within 30 days</b>, non-refundable. Retreats run with four guests or more; if fewer than four have booked, I cancel and you receive a full refund. If we ever have to cancel a retreat for any other reason, you receive a full refund too. Travel insurance is required, so your own flights and plans are covered.</span></div>
+        <div class="faq-a">On 5 Days, a 20% deposit holds your place and the balance is due by 15 April 2027. The 20% deposit is non-refundable. If you cancel 60 days or more before the start, you get back everything else you paid. 30 to 59 days before, you get back half of the balance. Within 30 days, there is no refund. You can pass your place to someone else free of charge up to 14 days before the start. The retreats run with four guests or more. If fewer than four have booked, I cancel the retreat and you choose a full refund of everything you paid, or a move to other dates. If we ever have to cancel a retreat for any other reason, you receive a full refund too. Travel insurance is required, so your own flights and plans are covered.</div>
       </details>
 
     </div>
     <p class="faq-note">Still have a question? I answer every one myself.</p>
     <div class="contact-btns">
-      <a class="btn btn-line" href="https://ig.me/m/soraya.jeju" target="_blank" rel="noopener"><i class="ico ico-instagram" aria-hidden="true"></i>Message on Instagram</a>
+      <a class="btn btn-line" href="https://ig.me/m/soraya.jeju" target="_blank" rel="noopener"><i class="ico ico-instagram" aria-hidden="true"></i>Message @soraya.jeju</a>
       <a class="btn btn-line" href="mailto:soraya@vamosajeju.com"><i class="ico ico-mail" aria-hidden="true"></i>Email Soraya</a>
     </div>
   </div>
@@ -1915,73 +1829,12 @@
   <div class="wrap">
     <p class="impact-line">A living heritage, quietly disappearing. Your visit helps keep their story alive, and their livelihood with it.</p>
     <div class="apply-head">
-      <span class="eyebrow pilot-only">Founding Guests · Pilot Cohort</span>
       <span class="eyebrow after-pilot">Stay in touch</span>
       <h2 class="after-pilot">Hear about new dates first</h2>
-      <p class="after-pilot">The October founding group is full. 5 Days in June 2027 is open for booking now, and 7 Days follows in November 2027. Leave your email, tell me what you are curious about, and I will write when there is something to tell. That is all it is, and there is no newsletter.</p>
-      <h2 class="pilot-only">Apply as a founding guest</h2>
-      <p class="pilot-only">The Oct 29-31 pilot, nine places, no charge to apply. Soraya reads every application herself and writes back within 48 hours to the people she thinks these particular days are right for. Nine is a small room, so she is choosing it carefully rather than filling it.</p>
-    </div>
-
-    <div class="form-card pilot-only">
-      <form id="applyForm" action="https://formspree.io/f/mojzywzq" method="POST" novalidate>
-        <input type="hidden" name="_subject" value="New Founding Guests application" />
-        <input type="hidden" name="retreat" value="Founding Guests · Oct 29-31 pilot" />
-        <input type="text" name="_gotcha" style="display:none" tabindex="-1" autocomplete="off" aria-hidden="true" />
-        <p class="applying-to"><span>You're applying to</span> Founding Guests pilot · Oct 29-31, 2026 · $100</p>
-        <div class="form-grid">
-          <div class="field">
-            <label for="f-name">Full name <span class="req">*</span></label>
-            <input id="f-name" name="name" type="text" required autocomplete="name" />
-          </div>
-          <div class="field">
-            <label for="f-email">Email <span class="req">*</span></label>
-            <input id="f-email" name="email" type="email" required autocomplete="email" />
-          </div>
-          <div class="field">
-            <label for="f-phone">Phone / WhatsApp <span class="req">*</span></label>
-            <input id="f-phone" name="phone" type="tel" required autocomplete="tel" placeholder="+1 555 123 4567" />
-            <span class="hint">We coordinate with guests on WhatsApp before the retreat.</span>
-          </div>
-          <div class="field">
-            <label for="f-nationality">Nationality <span class="req">*</span></label>
-            <input id="f-nationality" name="nationality" type="text" required autocomplete="country-name" />
-          </div>
-          <div class="field">
-            <label for="f-guests">Applying for</label>
-            <select id="f-guests" name="guests">
-              <option value="Just me (solo)" selected>Just me, solo</option>
-              <option value="Two of us, applying together">Two of us, applying together</option>
-            </select>
-            <span class="hint">Each place is chosen individually, up to a maximum of two people per application. A pair shares one twin room. Solo travelers are warmly welcome.</span>
-          </div>
-          <div class="field">
-            <label for="f-social">Instagram</label>
-            <input id="f-social" name="social" type="text" placeholder="@yourhandle" />
-            <span class="hint">Optional.</span>
-          </div>
-          <div class="field full">
-            <label for="f-motivation">What are you hoping to find in the quiet? <span class="req">*</span></label>
-            <textarea id="f-motivation" name="motivation" placeholder="A few words on what is drawing you here" required></textarea>
-            <span class="hint">This helps Soraya make sure the pilot is the right fit for you.</span>
-          </div>
-        </div>
-
-        <div class="form-submit">
-          <button type="submit" class="btn-submit" id="submitBtn">Send application</button>
-        </div>
-      </form>
-
-      <div class="form-success" id="formSuccess">
-        <div class="check">✓</div>
-        <h3>Application received</h3>
-        <p>If these days look right for you, Soraya will write back within 48 hours. Keep an eye on your inbox, and check spam just in case.</p>
-      </div>
+      <p class="after-pilot">Our founding group joined us in October 2026. 5 Days in June 2027 is open for booking now, and 7 Days follows in November 2027. Leave your email, tell me what you are curious about, and I will write when there is something to tell. That is all it is, and there is no newsletter.</p>
     </div>
 
     <div class="waitlist">
-      <p class="wl-lead pilot-only">These dates don't work?</p>
-      <p class="wl-sub pilot-only">Leave your email and I'll write when the next one opens. That is all it is, and there is no newsletter.</p>
       <form class="wl-form" id="waitlistForm" novalidate>
         <input type="text" id="wl-name" name="wlname" placeholder="First name" aria-label="First name" autocomplete="given-name" />
         <input type="email" id="wl-email" name="wlemail" placeholder="you@email.com" aria-label="Email" autocomplete="email" required />
@@ -1999,8 +1852,6 @@
     </div>
 
     <div class="apply-fineprint">
-      <p class="form-note pilot-only">Nine of us move together on a set itinerary, and the meals are booked in advance, so I cannot promise to work around every dietary preference. If you have a serious food allergy, or something that affects how you move through a day, email me before you apply and we will talk it through.</p>
-      <p class="form-note pilot-only">If these days look right for you, Soraya writes back within 48 hours. Nothing is charged at this point: the payment link for the $100 follows once your place is confirmed.</p>
       <p class="form-note">By submitting, you agree to our <a href="privacy.html" style="color:var(--accent-deep);font-weight:700;">Privacy Policy</a>. We use your details only to plan your retreat, never for ads or resale.</p>
     </div>
   </div>
@@ -2022,7 +1873,7 @@
           </div>
         </div>
         <div class="contact-btns on-dark">
-          <a class="btn btn-line" href="https://ig.me/m/soraya.jeju" target="_blank" rel="noopener"><i class="ico ico-instagram" aria-hidden="true"></i>Instagram</a>
+          <a class="btn btn-line" href="https://ig.me/m/soraya.jeju" target="_blank" rel="noopener"><i class="ico ico-instagram" aria-hidden="true"></i>Message @soraya.jeju</a>
           <a class="btn btn-line" href="mailto:soraya@vamosajeju.com"><i class="ico ico-mail" aria-hidden="true"></i>Email</a>
         </div>
         <p class="foot-reg">Business Registration No. 522-50-01130 | Tourism Business Registration No. 제2026-000011호 | 경기도 김포시 사우중로74번길 7, 펠리스 205-143호 (사우동) | Bonded through SGI Seoul Guarantee Insurance</p>
@@ -2032,18 +1883,18 @@
           <h5>Explore</h5>
           <a href="https://vamosajeju.com" target="_blank" rel="noopener">vamosajeju.com</a>
           <a href="https://vamosajeju.com/all-blogposts/" target="_blank" rel="noopener">Journal</a>
-          <a href="https://vamosajeju.com" target="_blank" rel="noopener">AI Trip Planner</a>
         </div>
         <div class="foot-col">
           <h5>Follow</h5>
-          <a href="https://instagram.com/vamosajeju" target="_blank" rel="noopener">Instagram</a>
+          <a href="https://instagram.com/soraya.jeju" target="_blank" rel="noopener">Instagram @soraya.jeju</a>
+          <a href="https://instagram.com/vamosajeju" target="_blank" rel="noopener">Podcast on Instagram @vamosajeju</a>
           <a href="https://vamosajeju.com/all-episodes/" target="_blank" rel="noopener">Podcast</a>
         </div>
         <div class="foot-col">
           <h5>What we run</h5>
-          <a href="#top" data-tab="quiet">The Sea Women Walk</a>
-          <a href="#top" data-tab="still">5 Days</a>
-          <a href="#top" data-tab="deep">7 Days</a>
+          <a href="#walk" data-tab="quiet">The Sea Women Walk</a>
+          <a href="#5-days" data-tab="still">5 Days</a>
+          <a href="#7-days" data-tab="deep">7 Days</a>
         </div>
         <div class="foot-col">
           <h5>Trade</h5>
@@ -2249,7 +2100,7 @@
     alert("Something went wrong sending your application. Please email Soraya directly at soraya@vamosajeju.com.");
   }
 
-  form.addEventListener("submit", async (e) => {
+  if (form) form.addEventListener("submit", async (e) => {
     e.preventDefault();
     if (!form.reportValidity()) {
       // On mobile the native validation bubble often doesn't show, so the
