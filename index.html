@@ -367,11 +367,14 @@
   }
   .voices-sec.founding-voices { background: #F1E8DA; } /* Sand mixed into Buckwheat, so small Tangerine-text stays above 4.5:1 */
   .founding-voices .voice { border-color: transparent; }
-  .pilot-photos { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; max-width: 1040px; margin: 28px auto 0; }
+  .pilot-photos { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; max-width: 1040px; margin: 28px auto 0; }
   .pilot-photos figure { margin: 0; }
+  .pilot-photos figcaption { margin-top: 6px; font-size: 13px; color: var(--text-muted); }
+  .pilot-film { max-width: 320px; margin: 8px auto 0; }
+  .pilot-film video { width: 100%; height: auto; aspect-ratio: 9 / 16; border-radius: var(--radius); display: block; background: var(--basalt); }
+  @media (max-width: 900px) { .pilot-photos { grid-template-columns: 1fr 1fr; } }
   .pilot-photos img { width: 100%; height: auto; aspect-ratio: 3 / 2; object-fit: cover; border-radius: var(--radius); display: block; }
   .pilot-caption { text-align: center; font-size: 13.5px; color: var(--text-muted); margin: 12px auto 28px; }
-  @media (max-width: 600px) { .pilot-photos { grid-template-columns: 1fr; } }
   .voice .who {
     display: block; font-style: normal;
     font-size: 13px; font-weight: 700; color: var(--primary); letter-spacing: 0.02em;
@@ -1098,10 +1101,10 @@
 <body class="pilot-closed">
 
 <!-- ============ PROMO BAR ============ -->
-<a href="#5-days" class="promo-bar after-pilot">
-  <span class="promo-tag">New dates</span>
-  <span class="promo-text">5 Days with the sea women, 17 to 21 June 2027. <b>$2,190</b>, or $1,971 each for two</span>
-  <span class="promo-cta">Book now →</span>
+<a href="mailto:soraya@vamosajeju.com?subject=Private%20trip%20or%20question" class="promo-bar after-pilot">
+  <span class="promo-tag">Private trips</span>
+  <span class="promo-text">Want to meet the haenyeo, or plan a private tour? If you don't see what you need here, or have a question, <b>email me</b>.</span>
+  <span class="promo-cta">Email Soraya →</span>
 </a>
 
 <!-- ============ TOP BAR ============ -->
@@ -1558,10 +1561,20 @@
     <h2 class="gallery-title">What our first retreat guests wrote</h2>
     <p class="gallery-sub">Our founding group joined us for three days in October 2026. All nine would recommend it, scoring 9 or 10 out of 10. Most asked for more days, so 5 Days is what we built from their answers.</p>
     <div class="pilot-photos">
-      <figure><img src="images/pilot-forest1.jpg" alt="The founding group sitting on mats among cypress trees for a morning sound meditation, singing bowls in front" loading="lazy" width="1600" height="1067" /></figure>
-      <figure><img src="images/pilot-forest2.jpg" alt="Guests resting on mats in the cypress forest while the sound meditation teacher plays" loading="lazy" width="1600" height="1067" /></figure>
+      <figure><img src="images/pilot-tea.jpg" alt="Guests at a low tea table during the tea class" loading="lazy" width="1600" height="1067" /><figcaption>Tea at Chuidasun</figcaption></figure>
+      <figure><img src="images/pilot-kitchen.jpg" alt="The founding group with the haenyeo performers at Haenyeo's Kitchen, orange floats in front" loading="lazy" width="1600" height="1067" /><figcaption>Haenyeo's Kitchen</figcaption></figure>
+      <figure><img src="images/pilot-museum.jpg" alt="Guests gathered around a display case at the Haenyeo Museum" loading="lazy" width="1600" height="1067" /><figcaption>The Haenyeo Museum</figcaption></figure>
+      <figure><img src="images/pilot-haenyeo.jpg" alt="Guests sitting on the floor with working haenyeo, a wetsuit laid out between them" loading="lazy" width="1600" height="1067" /><figcaption>Sitting down with the haenyeo</figcaption></figure>
+      <figure><img src="images/pilot-forest1.jpg" alt="The group on mats among cypress trees for a morning sound meditation, singing bowls in front" loading="lazy" width="1600" height="1067" /><figcaption>Sound meditation in a cypress forest</figcaption></figure>
+      <figure><img src="images/pilot-temple.jpg" alt="Guests seated on cushions in the main hall at Baekjesa as a monk speaks" loading="lazy" width="1600" height="1067" /><figcaption>Baekjesa temple</figcaption></figure>
     </div>
-    <p class="pilot-caption">A morning sound meditation in a cypress forest, on the founding retreat in October 2026.</p>
+    <p class="pilot-caption">From the founding retreat, October 2026.</p>
+    <div class="pilot-film">
+      <video controls playsinline preload="none" poster="images/pilot-film-poster.jpg" width="540" height="960" aria-label="A short film from Jeju Slowly">
+        <source src="media/jeju-slowly-pilot.mp4" type="video/mp4" />
+      </video>
+      <p class="pilot-caption">A short film from Jeju Slowly.</p>
+    </div>
     <div class="voices-grid">
 
       <blockquote class="voice">
