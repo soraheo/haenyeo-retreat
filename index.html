@@ -367,6 +367,11 @@
   }
   .voices-sec.founding-voices { background: #F1E8DA; } /* Sand mixed into Buckwheat, so small Tangerine-text stays above 4.5:1 */
   .founding-voices .voice { border-color: transparent; }
+  .pilot-photos { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; max-width: 1040px; margin: 28px auto 0; }
+  .pilot-photos figure { margin: 0; }
+  .pilot-photos img { width: 100%; height: auto; aspect-ratio: 3 / 2; object-fit: cover; border-radius: var(--radius); display: block; }
+  .pilot-caption { text-align: center; font-size: 13.5px; color: var(--text-muted); margin: 12px auto 28px; }
+  @media (max-width: 600px) { .pilot-photos { grid-template-columns: 1fr; } }
   .voice .who {
     display: block; font-style: normal;
     font-size: 13px; font-weight: 700; color: var(--primary); letter-spacing: 0.02em;
@@ -1552,6 +1557,11 @@
     <span class="eyebrow">The founding retreat, October 2026</span>
     <h2 class="gallery-title">What our first retreat guests wrote</h2>
     <p class="gallery-sub">Our founding group joined us for three days in October 2026. All nine would recommend it, scoring 9 or 10 out of 10. Most asked for more days, so 5 Days is what we built from their answers.</p>
+    <div class="pilot-photos">
+      <figure><img src="images/pilot-forest1.jpg" alt="The founding group sitting on mats among cypress trees for a morning sound meditation, singing bowls in front" loading="lazy" width="1600" height="1067" /></figure>
+      <figure><img src="images/pilot-forest2.jpg" alt="Guests resting on mats in the cypress forest while the sound meditation teacher plays" loading="lazy" width="1600" height="1067" /></figure>
+    </div>
+    <p class="pilot-caption">A morning sound meditation in a cypress forest, on the founding retreat in October 2026.</p>
     <div class="voices-grid">
 
       <blockquote class="voice">
