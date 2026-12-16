@@ -371,7 +371,15 @@
   .pilot-photos { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; max-width: 1040px; margin: 28px auto 0; }
   .pilot-photos figure { margin: 0; }
   .pilot-photos figcaption { margin-top: 6px; font-size: 13px; color: var(--text-muted); }
-  .pilot-film { max-width: 320px; margin: 8px auto 0; }
+  /* interview (16:9) and short film (9:16) side by side at the same height: column widths 256:81 */
+  .pilot-films { display: grid; grid-template-columns: 256fr 81fr; gap: 20px; max-width: 1040px; margin: 8px auto 0; align-items: start; }
+  .pilot-interview .frame { aspect-ratio: 16 / 9; border-radius: var(--radius); overflow: hidden; background: var(--basalt); }
+  .pilot-interview iframe { width: 100%; height: 100%; border: 0; display: block; }
+  .pilot-film { margin: 0; }
+  @media (max-width: 700px) {
+    .pilot-films { grid-template-columns: 1fr; }
+    .pilot-film { max-width: 280px; margin: 0 auto; }
+  }
   .pilot-film video { width: 100%; height: auto; aspect-ratio: 9 / 16; border-radius: var(--radius); display: block; background: var(--basalt); }
   @media (max-width: 900px) { .pilot-photos { grid-template-columns: 1fr 1fr; } }
   .pilot-photos img { width: 100%; height: auto; aspect-ratio: 3 / 2; object-fit: cover; border-radius: var(--radius); display: block; }
@@ -1145,7 +1153,7 @@
         </div>
       </article>
       <article class="prod-card">
-        <img src="images/g2.jpg" alt="Guests sorting the day's catch with a haenyeo" loading="lazy" />
+        <img src="images/private-tour.jpg" alt="A private group by the sea with two haenyeo holding their floats" loading="lazy" />
         <div class="pc-body">
           <span class="pc-kicker">Your dates, your group</span>
           <h3>Private tours</h3>
@@ -1548,11 +1556,17 @@
       <figure><img src="images/pilot-temple.jpg" alt="Guests seated on cushions in the main hall at Baekjesa as a monk speaks" loading="lazy" width="1600" height="1067" /><figcaption>Baekjesa temple</figcaption></figure>
     </div>
     <p class="pilot-caption">From the founding retreat, October 2026.</p>
-    <div class="pilot-film">
-      <video controls playsinline preload="none" poster="images/pilot-film-poster.jpg" width="540" height="960" aria-label="A short film from Jeju Slowly">
-        <source src="media/jeju-slowly-pilot.mp4" type="video/mp4" />
-      </video>
-      <p class="pilot-caption">A short film from Jeju Slowly.</p>
+    <div class="pilot-films">
+      <div class="pilot-interview">
+        <div class="frame"><iframe src="https://drive.google.com/file/d/1ZJ1vzaZuo2BdGuZ3LGY5F4JcMDZ8jbMc/preview" title="Interviews from the founding retreat" allow="autoplay; fullscreen" allowfullscreen loading="lazy"></iframe></div>
+        <p class="pilot-caption">Interviews from the founding retreat, October 2026 (5 min).</p>
+      </div>
+      <div class="pilot-film">
+        <video controls playsinline preload="none" poster="images/pilot-film-poster.jpg" width="540" height="960" aria-label="A short film from Jeju Slowly">
+          <source src="media/jeju-slowly-pilot.mp4" type="video/mp4" />
+        </video>
+        <p class="pilot-caption">A short film from Jeju Slowly.</p>
+      </div>
     </div>
     <div class="voices-grid">
 
