@@ -617,6 +617,7 @@
   }
   /* this line sits on the dark apply band; it inherited the band's own colour and had been invisible */
   .apply .impact-line { color: rgba(251,250,243,0.86); }
+  #apply, .apply-head { scroll-margin-top: 88px; }
   .apply-head { text-align: center; max-width: 600px; margin: 0 auto 44px; position: relative; }
   .apply-head .eyebrow { color: var(--accent); }
   .apply-head h2 { color: #fff; font-size: clamp(32px, 5vw, 50px); margin: 14px 0 14px; }
@@ -800,6 +801,7 @@
     .nav-tabs { order: 3; width: 100%; gap: 6px; }
     .nav-tabs button { flex: 1; padding: 8px 4px; font-size: 12px; }
     .panel { scroll-margin-top: 124px; }
+    #apply, .apply-head { scroll-margin-top: 112px; }
     .prod-head { padding: 38px 26px; }
     .form-card { padding: 30px 22px; }
   }
@@ -1101,10 +1103,10 @@
 <body class="pilot-closed">
 
 <!-- ============ PROMO BAR ============ -->
-<a href="mailto:soraya@vamosajeju.com?subject=Private%20trip%20or%20question" class="promo-bar after-pilot">
+<a href="#apply" class="promo-bar after-pilot">
   <span class="promo-tag">Private trips</span>
-  <span class="promo-text">Want to meet the haenyeo, or plan a private tour? If you don't see what you need here, or have a question, <b>email me</b>.</span>
-  <span class="promo-cta">Email Soraya →</span>
+  <span class="promo-text">Want to meet the haenyeo, or plan a private tour? If you don't see what you need here, or have a question, <b>leave me your email</b> and I'll write back.</span>
+  <span class="promo-cta">Leave your email ↓</span>
 </a>
 
 <!-- ============ TOP BAR ============ -->
@@ -1856,7 +1858,7 @@
     <div class="apply-head">
       <span class="eyebrow after-pilot">Stay in touch</span>
       <h2 class="after-pilot">Hear about new dates first</h2>
-      <p class="after-pilot">Our founding group joined us in October 2026. 5 Days in June 2027 is open for booking now, and 7 Days follows in November 2027. Leave your email, tell me what you are curious about, and I will write when there is something to tell. That is all it is, and there is no newsletter.</p>
+      <p class="after-pilot">Our founding group joined us in October 2026. 5 Days in June 2027 is open for booking now, and 7 Days follows in November 2027. Leave your email and I will write when there is something to tell. Hoping to meet the haenyeo, plan a private trip, or ask something first? Leave your email here too, and I will write back to you. There is no newsletter.</p>
     </div>
 
     <div class="waitlist">
@@ -1866,14 +1868,14 @@
         <select id="wl-interest" name="wlinterest" aria-label="Interested in" hidden>
           <option value="">Interested in…</option>
           <option>5 Days, June 2027</option>
-          <option>7 Days · November 2027</option>
+          <option>7 Days, November 2027</option>
           <option>The Sea Women Walk</option>
           <option>A private group</option>
           <option>Anything new</option>
         </select>
         <button type="submit" id="wlBtn">Keep me posted</button>
       </form>
-      <p class="wl-done" id="waitlistDone" hidden>Thank you. I will write to you when the next dates are set.</p>
+      <p class="wl-done" id="waitlistDone" hidden>Thank you. I will be in touch.</p>
     </div>
 
     <div class="apply-fineprint">
@@ -1993,6 +1995,43 @@
   document.querySelectorAll(".foot-col a[data-tab], .prod-card a[data-tab]").forEach(a => {
     a.addEventListener("click", (e) => { e.preventDefault(); goToPanel(a.dataset.tab); });
   });
+
+  // The top bar jumps to the email form at the bottom of the page. Lazy images above it
+  // can load during the scroll and push the form down, so load them now and re-aim
+  // once the scroll has settled. Stops as soon as the visitor scrolls on their own.
+  const promoBar = document.querySelector('.promo-bar[href="#apply"]');
+  const applySec = document.getElementById("apply");
+  if (promoBar && applySec) {
+    const aim = applySec.querySelector(".apply-head") || applySec;
+    promoBar.addEventListener("click", (e) => {
+      e.preventDefault();
+      history.replaceState(null, "", "#apply");
+      document.querySelectorAll('img[loading="lazy"]').forEach(img => {
+        if (applySec.compareDocumentPosition(img) & Node.DOCUMENT_POSITION_PRECEDING) img.loading = "eager";
+      });
+      aim.scrollIntoView({ behavior: "smooth", block: "start" });
+      let lastY = -1, still = 0, ticks = 0;
+      const timer = setInterval(() => {
+        ticks++;
+        still = (window.scrollY === lastY) ? still + 1 : 0;
+        lastY = window.scrollY;
+        const atBottom = window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 2;
+        if (still >= 2) {
+          const off = aim.getBoundingClientRect().top - parseFloat(getComputedStyle(aim).scrollMarginTop || 0);
+          if (Math.abs(off) > 8 && !atBottom) { aim.scrollIntoView({ block: "start" }); still = 0; }
+          else stop();
+        }
+        if (ticks > 40) stop();
+      }, 150);
+      function stop() {
+        clearInterval(timer);
+        window.removeEventListener("wheel", stop);
+        window.removeEventListener("touchstart", stop);
+      }
+      window.addEventListener("wheel", stop, { passive: true });
+      window.addEventListener("touchstart", stop, { passive: true });
+    });
+  }
 
   // Deep links for outside pages (trip planner, emails): #walk, #5-days (old #3-days still works), #7-days
   // open the matching panel on load and whenever the hash changes.
