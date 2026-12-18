@@ -2133,11 +2133,22 @@
       .catch(() => {});
   })();
 
-  /* 5 Days booking: paste the WeTravel trip link here. Empty = the buttons open an email instead. */
-  const BOOKING_URL = { still: "" };
+  /* 5 Days booking: WeTravel checkout (private trip 3188547556, created 2026-12-18).
+     WeTravel's embed_checkout.js (loaded at the end of the page) opens a full-screen checkout
+     over the page for any element with the class "wtrvl-checkout_button", using its href.
+     The link text must stay plain text: the script only reacts when the click lands on the element itself.
+     If the script fails to load, the link still opens the checkout in a new tab.
+     Empty = the buttons go to the message form instead. */
+  const BOOKING_URL = { still: "https://vamos.wetravel.com/checkout_embed?uuid=3188547556" };
   document.querySelectorAll("a[data-book]").forEach(a => {
     const url = BOOKING_URL[a.dataset.book];
-    if (url) { a.href = url; a.target = "_blank"; a.rel = "noopener"; }
+    if (!url) return;
+    a.href = url; a.target = "_blank"; a.rel = "noopener";
+    a.classList.add("wtrvl-checkout_button");
+    a.dataset.env = "https://vamos.wetravel.com";
+    a.dataset.version = "v0.4";
+    a.dataset.uid = "2726253";
+    a.dataset.uuid = "3188547556";
   });
 
   const form = document.getElementById("applyForm");
@@ -2240,5 +2251,6 @@
     }
   });
 </script>
+<script src="https://cdn.wetravel.com/widgets/embed_checkout.js"></script>
 </body>
 </html>
