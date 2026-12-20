@@ -12,6 +12,21 @@
   gtag('config', 'AW-18260986935');
   gtag('config', 'G-1S1X72ZY3Y');
   gtag('config', 'AW-18368598865');
+
+  // GA4 click events (no personal data). Capture phase, so it runs before
+  // the WeTravel widget opens its checkout on the same click.
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest && e.target.closest('a');
+    if (!a) return;
+    var href = a.getAttribute('href') || '';
+    var label = (a.textContent || '').replace(/\s+/g, ' ').trim().slice(0, 60);
+    var p = { link_text: label, page_section: (a.closest('section[id]') || {}).id || '' };
+    if (a.dataset.book) { p.product = a.dataset.book; gtag('event', 'book_click', p); }
+    else if (href.indexOf('airbnb.') > -1) { p.product = 'walk'; gtag('event', 'airbnb_click', p); }
+    else if (href === '#apply') { p.product = a.dataset.interest || ''; gtag('event', 'inquiry_click', p); }
+    else if (href.indexOf('ig.me') > -1) { p.channel = 'instagram'; gtag('event', 'contact_click', p); }
+    else if (href.indexOf('mailto:') === 0) { p.channel = 'email'; gtag('event', 'contact_click', p); }
+  }, true);
 </script>
 <title>Jeju Slowly: Haenyeo Day Tours, Private Tours and Retreats</title>
 <meta name="description" content="Meet the haenyeo, Jeju's free-diving sea women. A half-day walk in their village, private tours on your own dates, and a yearly retreat. No diving required." />
@@ -2103,6 +2118,9 @@
     // Google Ads conversion: fires only on a sent message, not on
     // page views, so the campaign optimises towards real enquiries.
     if (typeof gtag === "function") {
+      gtag("event", "generate_lead", {
+        product: (form.elements.interest && form.elements.interest.value) || ""
+      });
       gtag("event", "conversion", {
         send_to: "AW-18368598865/7CxdCLebntscENGm6rZE",
         value: 1.0,
