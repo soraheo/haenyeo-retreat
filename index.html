@@ -747,48 +747,28 @@
     background: var(--basalt); color: rgba(251,250,243,0.72);
     padding: 64px 0 40px;
   }
-  .foot-grid { display: grid; grid-template-columns: minmax(280px, 340px) 1fr; gap: 48px 64px; }
-  .foot-brand { min-width: 0; }
+  .foot-grid { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-start; gap: 28px 48px; }
   .foot-brand .logo { line-height: 0; }
   .foot-brand .logo img { height: 34px; width: auto; display: block; }
-  .foot-brand p { margin-top: 12px; font-size: 14.5px; line-height: 1.7; }
   .foot-contact { margin-top: 20px; display: flex; align-items: center; gap: 16px; }
   .foot-contact .qr {
     width: 84px; height: 84px; flex-shrink: 0; background: #fff;
     padding: 7px; border-radius: var(--radius-sm); display: block;
   }
-  .foot-contact .contact-text { font-size: 13.5px; line-height: 1.5; }
-  .foot-contact .contact-text a { color: var(--accent); font-weight: 700; text-decoration: none; }
+  .foot-contact .contact-text { font-size: 15px; line-height: 1.5; }
+  .foot-contact .contact-text a { display: block; color: var(--accent); font-weight: 700; text-decoration: none; }
+  .foot-contact .contact-text a + a { margin-top: 4px; }
   .foot-contact .contact-text a:hover { text-decoration: underline; }
-  .foot-contact .contact-text .small { display: block; color: rgba(255,255,255,0.6); margin-top: 4px; font-size: 12px; }
-  .foot-reg { margin-top: 14px; font-size: 12px; line-height: 1.7; color: rgba(255,255,255,0.55); }
-  .foot-badge {
-    display: inline-block; margin-top: 12px; line-height: 1.4;
-    font-size: 12.5px; font-weight: 700; color: var(--accent);
-    background: rgba(232,122,67,0.12); border: 1px solid rgba(232,122,67,0.3);
-    padding: 6px 13px; border-radius: 999px;
-  }
-  .foot-links { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 32px; }
-  .foot-col .foot-sub { margin-top: 26px; }
-  @media (max-width: 1100px) {
-    .foot-grid { grid-template-columns: 1fr; gap: 44px; }
-    .foot-brand p:not(.foot-reg) { max-width: 62ch; }
-  }
-  @media (max-width: 600px) { .foot-links { grid-template-columns: 1fr 1fr; gap: 28px 20px; } }
-  .foot-col h5 {
-    font-family: "Noto Sans"; font-size: 12px; letter-spacing: 0.16em;
-    text-transform: uppercase; font-weight: 700; color: var(--accent);
-    margin-bottom: 16px;
-  }
-  .foot-col a {
+  .foot-contact .contact-text .small { display: block; color: rgba(255,255,255,0.6); margin-top: 6px; font-size: 12.5px; }
+  .foot-links a {
     display: block; text-decoration: none; font-size: 15px;
-    color: rgba(255,255,255,0.78); margin-bottom: 11px;
+    color: rgba(255,255,255,0.8); margin-bottom: 11px;
     transition: color 0.18s ease;
   }
-  .foot-col a:hover { color: var(--accent); }
+  .foot-links a:hover { color: var(--accent); }
+  .foot-reg { margin-top: 36px; padding-top: 22px; border-top: 1px solid rgba(255,255,255,0.12); font-size: 12px; line-height: 1.7; color: rgba(255,255,255,0.55); }
   .foot-bottom {
-    margin-top: 48px; padding-top: 24px;
-    border-top: 1px solid rgba(255,255,255,0.12);
+    margin-top: 14px;
     font-size: 13px; color: rgba(255,255,255,0.55);
     display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px;
   }
@@ -1895,49 +1875,24 @@
     <div class="foot-grid">
       <div class="foot-brand">
         <div class="logo"><img src="assets/brand/jejuslowly-logo-white.svg" alt="Jeju Slowly" width="200" height="34" loading="lazy" /></div>
-        <p>By Vamos a Jeju · Vamos Travel Korea. A retreat with the sea women: slow, immersive days in the rhythm of Korea's free-diving grandmothers.</p>
-        <span class="foot-badge">18th Tourism Venture Program, Korea Tourism Organization (2026)</span>
         <div class="foot-contact">
           <img class="qr" src="images/whatsapp-qr.svg" alt="Scan to message us on WhatsApp" width="84" height="84" loading="lazy" />
           <div class="contact-text">
+            <a href="mailto:soraya@vamosajeju.com">soraya@vamosajeju.com</a>
+            <a href="https://instagram.com/soraya.jeju" target="_blank" rel="noopener">Instagram @soraya.jeju</a>
             <span class="small">Scan the code to chat with us on WhatsApp</span>
           </div>
         </div>
-        <div class="contact-btns on-dark">
-          <a class="btn btn-line" href="https://ig.me/m/soraya.jeju" target="_blank" rel="noopener"><i class="ico ico-instagram" aria-hidden="true"></i>Message @soraya.jeju</a>
-          <a class="btn btn-line" href="mailto:soraya@vamosajeju.com"><i class="ico ico-mail" aria-hidden="true"></i>soraya@vamosajeju.com</a>
-        </div>
-        <p class="foot-reg">Business Registration No. 522-50-01130 | Tourism Business Registration No. 제2026-000011호 | 경기도 김포시 사우중로74번길 7, 펠리스 205-143호 (사우동) | Bonded through SGI Seoul Guarantee Insurance</p>
       </div>
       <div class="foot-links">
-        <div class="foot-col">
-          <h5>Explore</h5>
-          <a href="https://vamosajeju.com" target="_blank" rel="noopener">vamosajeju.com</a>
-          <a href="https://vamosajeju.com/all-blogposts/" target="_blank" rel="noopener">Journal</a>
-          <a href="https://vamosajeju.com/trip" target="_blank" rel="noopener">AI Trip Planner</a>
-        </div>
-        <div class="foot-col">
-          <h5>Follow</h5>
-          <a href="https://instagram.com/soraya.jeju" target="_blank" rel="noopener">Instagram @soraya.jeju</a>
-          <a href="https://instagram.com/vamosajeju" target="_blank" rel="noopener">Podcast on Instagram @vamosajeju</a>
-          <a href="https://vamosajeju.com/all-episodes/" target="_blank" rel="noopener">Podcast</a>
-        </div>
-        <div class="foot-col">
-          <h5>What we run</h5>
-          <a href="#walk" data-tab="quiet">The Sea Women Walk</a>
-          <a href="#5-days" data-tab="still">5 Days</a>
-          <a href="#september" data-tab="deep">September Olle Walk</a>
-          <a href="ydg2027/">Yeongdeunggut, 22 March</a>
-        </div>
-        <div class="foot-col">
-          <h5>Trade</h5>
-          <a href="mailto:soraya@vamosajeju.com?subject=Trade%20enquiry">Travel advisors &amp; operators</a>
-          <h5 class="foot-sub">Legal</h5>
-          <a href="privacy.html">Privacy Policy</a>
-          <a href="terms.html">Terms &amp; Booking</a>
-        </div>
+        <a href="https://vamosajeju.com/all-blogposts/" target="_blank" rel="noopener">Journal and podcast</a>
+        <a href="https://vamosajeju.com/trip" target="_blank" rel="noopener">AI Trip Planner</a>
+        <a href="mailto:soraya@vamosajeju.com?subject=Trade%20enquiry">Travel advisors &amp; operators</a>
+        <a href="terms.html">Terms &amp; Booking</a>
+        <a href="privacy.html">Privacy Policy</a>
       </div>
     </div>
+    <p class="foot-reg">Vamos Travel Korea. Selected for the 18th Tourism Venture Program, Korea Tourism Organization (2026). Business Registration No. 522-50-01130 | Tourism Business Registration No. 제2026-000011호 | 경기도 김포시 사우중로74번길 7, 펠리스 205-143호 (사우동) | Bonded through SGI Seoul Guarantee Insurance</p>
     <div class="foot-bottom">
       <span>© 2026 Vamos Travel Korea. All rights reserved.</span>
       <span>Jeju, slowly. One tide at a time.</span>
