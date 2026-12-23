@@ -1049,6 +1049,7 @@
   .field-posts { list-style: none; margin: 0; padding: 0; display: grid; gap: 14px; }
   .field-posts a { display: grid; grid-template-columns: 84px 1fr; gap: 14px; align-items: center; text-decoration: none; color: var(--basalt); }
   .field-posts img { width: 84px; height: 84px; object-fit: cover; border-radius: var(--radius-sm); background: var(--n100); display: block; }
+  .field-posts .ph { width: 84px; height: 84px; border-radius: var(--radius-sm); background: var(--sand); display: block; }
   .field-posts b { display: block; font-weight: 600; font-size: 15.5px; line-height: 1.4; }
   .field-posts a:hover b { color: var(--accent-deep); }
   .field-posts small { display: block; margin-top: 4px; font-size: 12.5px; color: var(--text-muted); }
@@ -1983,6 +1984,7 @@
           const a = document.createElement("a");
           a.href = p.link; a.target = "_blank"; a.rel = "noopener";
           if (src) { const im = new Image(); im.src = src; im.alt = ""; im.loading = "lazy"; a.appendChild(im); }
+          else { const ph = document.createElement("span"); ph.className = "ph"; ph.setAttribute("aria-hidden", "true"); a.appendChild(ph); }
           const span = document.createElement("span");
           const b = document.createElement("b"); b.textContent = decode((p.title || {}).rendered || "");
           const small = document.createElement("small");
