@@ -747,8 +747,8 @@
     background: var(--basalt); color: rgba(251,250,243,0.72);
     padding: 64px 0 40px;
   }
-  .foot-grid { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 36px; }
-  .foot-brand { max-width: 320px; }
+  .foot-grid { display: grid; grid-template-columns: minmax(280px, 340px) 1fr; gap: 48px 64px; }
+  .foot-brand { min-width: 0; }
   .foot-brand .logo { line-height: 0; }
   .foot-brand .logo img { height: 34px; width: auto; display: block; }
   .foot-brand p { margin-top: 12px; font-size: 14.5px; line-height: 1.7; }
@@ -768,7 +768,13 @@
     background: rgba(232,122,67,0.12); border: 1px solid rgba(232,122,67,0.3);
     padding: 6px 13px; border-radius: 999px;
   }
-  .foot-links { display: flex; gap: 56px; flex-wrap: wrap; }
+  .foot-links { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 32px; }
+  .foot-col .foot-sub { margin-top: 26px; }
+  @media (max-width: 1100px) {
+    .foot-grid { grid-template-columns: 1fr; gap: 44px; }
+    .foot-brand p:not(.foot-reg) { max-width: 62ch; }
+  }
+  @media (max-width: 600px) { .foot-links { grid-template-columns: 1fr 1fr; gap: 28px 20px; } }
   .foot-col h5 {
     font-family: "Noto Sans"; font-size: 12px; letter-spacing: 0.16em;
     text-transform: uppercase; font-weight: 700; color: var(--accent);
@@ -1926,9 +1932,7 @@
         <div class="foot-col">
           <h5>Trade</h5>
           <a href="mailto:soraya@vamosajeju.com?subject=Trade%20enquiry">Travel advisors &amp; operators</a>
-        </div>
-        <div class="foot-col">
-          <h5>Legal</h5>
+          <h5 class="foot-sub">Legal</h5>
           <a href="privacy.html">Privacy Policy</a>
           <a href="terms.html">Terms &amp; Booking</a>
         </div>
