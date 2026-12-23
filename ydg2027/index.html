@@ -234,7 +234,7 @@
     <a href="/" class="brand-mark" aria-label="Jeju Slowly home"><img src="/assets/brand/jejuslowly-logo.svg" alt="Jeju Slowly" width="177" height="30" /></a>
     <div class="top-links">
       <a class="home" href="/#retreats">All tours</a>
-      <a class="btn btn-dark" href="/?ask=ydg#apply" data-book="ydg">Book</a>
+      <a class="btn btn-dark" href="https://www.wetravel.com/trips/inside-a-haenyeo-village-shamanic-ritual-yeongdeunggut-2027-vamos-travel-korea-2756451556?source=direct_link" data-book="ydg">Book now</a>
     </div>
   </div>
 </header>
@@ -255,7 +255,7 @@
         <span>English interpretation</span>
       </div>
       <div class="hero-cta">
-        <a class="btn btn-book" href="/?ask=ydg#apply" data-book="ydg">Book your place</a>
+        <a class="btn btn-book" href="https://www.wetravel.com/trips/inside-a-haenyeo-village-shamanic-ritual-yeongdeunggut-2027-vamos-travel-korea-2756451556?source=direct_link" data-book="ydg">Book now</a>
         <p class="ask">Questions first? <a href="/?ask=ydg#apply">Send me a message.</a></p>
       </div>
      </div>
@@ -421,7 +421,7 @@
       <h2>Monday 22 March 2027</h2>
       <p>$100 per person. Lunch, commentary and English interpretation included.</p>
       <div class="hero-cta">
-        <a class="btn btn-book" href="/?ask=ydg#apply" data-book="ydg">Book your place</a>
+        <a class="btn btn-book" href="https://www.wetravel.com/trips/inside-a-haenyeo-village-shamanic-ritual-yeongdeunggut-2027-vamos-travel-korea-2756451556?source=direct_link" data-book="ydg">Book now</a>
         <p class="ask">Questions first? <a href="/?ask=ydg#apply">Send me a message.</a></p>
       </div>
     </div>
@@ -454,13 +454,12 @@
 </footer>
 
 <script>
-  /* Booking. Set YDG_CHECKOUT to the WeTravel checkout_embed URL and YDG_UUID to the trip number
-     once the trip exists. Then every a[data-book="ydg"] opens WeTravel's checkout over the page
-     (embed_checkout.js, loaded once at the end). Empty = the buttons go to the message form on the
-     home page, with Yeongdeunggut picked as the topic.
+  /* Booking: WeTravel trip 2756451556 (created 2026-12-24). Every a[data-book="ydg"] opens WeTravel's
+     checkout over the page (embed_checkout.js, loaded once at the end). The href in the HTML is the
+     public trip page, used if the script does not run. Empty YDG_CHECKOUT = buttons go to the message form.
      The link text must stay plain text: the script only reacts when the click lands on the element itself. */
-  const YDG_CHECKOUT = "";
-  const YDG_UUID = "";
+  const YDG_CHECKOUT = "https://vamos.wetravel.com/checkout_embed?uuid=2756451556";
+  const YDG_UUID = "2756451556";
   if (YDG_CHECKOUT && YDG_UUID) {
     document.querySelectorAll('a[data-book="ydg"]').forEach(a => {
       a.href = YDG_CHECKOUT; a.target = "_blank"; a.rel = "noopener";
@@ -472,8 +471,7 @@
     });
   } else {
     document.querySelectorAll('a[data-book="ydg"]').forEach(a => {
-      if (a.textContent.trim() === "Book your place") a.textContent = "Ask for a place";
-      else if (a.textContent.trim() === "Book") a.textContent = "Ask";
+      a.href = "/?ask=ydg#apply"; a.textContent = "Ask for a place";
     });
   }
 </script>
