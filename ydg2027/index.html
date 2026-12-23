@@ -192,17 +192,19 @@
   .booking .small a { color: var(--tangerine-text); font-weight: 600; }
   @media (max-width: 560px) { .booking { padding: 24px 20px; } }
 
-  .reads { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
-  .reads a { display: block; text-decoration: none; background: #fff; border: 1px solid var(--n100); border-radius: var(--radius); padding: 20px 22px; transition: border-color .18s ease; }
+  .rw { display: grid; grid-template-columns: 1.45fr 1fr; gap: 22px; align-items: start; }
+  .video-frame { position: relative; aspect-ratio: 16 / 9; border-radius: var(--radius); overflow: hidden; background: var(--basalt); }
+  .video-frame iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+  .video-cap { font-size: 14.5px; color: var(--n600); margin-top: 10px; }
+  .video-cap .vt { display: block; font-family: "Noto Serif", Georgia, serif; font-size: 17px; font-weight: 600; color: var(--soil); margin-bottom: 2px; }
+  .reads { display: grid; gap: 12px; }
+  .reads a { display: grid; grid-template-columns: 132px 1fr; gap: 16px; align-items: center; text-decoration: none; background: #fff; border: 1px solid var(--n100); border-radius: var(--radius); padding: 10px; transition: border-color .2s; }
   .reads a:hover { border-color: var(--tangerine); }
+  .reads img { width: 132px; height: 99px; object-fit: cover; border-radius: 10px; }
   .reads .part { font-size: 13px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--tangerine-text); }
-  .reads .t { display: block; font-family: "Noto Serif", Georgia, serif; font-size: 18px; font-weight: 600; color: var(--soil); margin-top: 6px; line-height: 1.3; }
-  @media (max-width: 760px) { .reads { grid-template-columns: 1fr; } }
-  .watch { display: block; margin-top: 14px; text-decoration: none; background: var(--soil); color: var(--buckwheat); border-radius: var(--radius); padding: 20px 22px; }
-  .watch .part { font-size: 13px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--tangerine); }
-  .watch .t { display: block; font-family: "Noto Serif", Georgia, serif; font-size: 18px; font-weight: 600; margin-top: 6px; }
-  .watch .d { display: block; font-size: 14.5px; color: rgba(251,250,243,0.8); margin-top: 4px; }
-  .watch:hover .t { text-decoration: underline; text-decoration-color: var(--tangerine); text-underline-offset: 4px; }
+  .reads .t { display: block; font-family: "Noto Serif", Georgia, serif; font-size: 17px; font-weight: 600; color: var(--soil); margin-top: 4px; line-height: 1.35; }
+  @media (max-width: 900px) { .rw { grid-template-columns: 1fr; } }
+  @media (max-width: 420px) { .reads a { grid-template-columns: 104px 1fr; } .reads img { width: 104px; height: 78px; } .reads .t { font-size: 16px; } }
 
   .final { margin: 80px 0 0; background: var(--soil); color: var(--buckwheat); }
   .final .wrap { padding-top: 56px; padding-bottom: 56px; text-align: center; }
@@ -263,6 +265,24 @@
     </div>
   </div>
 
+  <section id="read">
+    <div class="wrap">
+      <span class="eyebrow">Watch and read before you book</span>
+      <h2>See the rite for yourself</h2>
+      <div class="rw">
+        <div class="video">
+          <div class="video-frame"><iframe src="https://www.youtube-nocookie.com/embed/FKvcYLFSojI" title="LAS ÚLTIMAS SIRENAS DE COREA: abuelas Haenyeo, on YouTube" loading="lazy" allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div>
+          <p class="video-cap"><span class="vt">LAS ÚLTIMAS SIRENAS DE COREA: abuelas Haenyeo</span> A Spanish-language documentary on the haenyeo by Lethal Crysis, filmed in part at the 2026 rite. I worked on it as the local coordinator. <a href="https://www.youtube.com/watch?v=FKvcYLFSojI" target="_blank" rel="noopener">Open on YouTube</a></p>
+        </div>
+        <div class="reads">
+          <a href="https://vamosajeju.com/yeongdeunggut-jeju-wind-goddess-ritual/" target="_blank" rel="noopener"><img src="/images/ydg-paper-flags.jpg" alt="Paper flags in pink, yellow and white tied to bamboo for the rite" width="900" height="675" loading="lazy" /><span class="rb"><span class="part">Part 1</span><span class="t">What Yeongdeunggut is, and why the date is 22 March</span></span></a>
+          <a href="https://vamosajeju.com/yeongdeunggut-ritual-steps-jeju/" target="_blank" rel="noopener"><img src="/images/ydg-offering-table.jpg" alt="A small red offering table with soju bottles, rice, cups and a kettle" width="900" height="675" loading="lazy" /><span class="rb"><span class="part">Part 2</span><span class="t">The ritual step by step, from the opening to the straw boat</span></span></a>
+          <a href="https://vamosajeju.com/jeju-wind-goddess-yeongdeung-haenyeo/" target="_blank" rel="noopener"><img src="/images/ydg-lunch-tray.jpg" alt="A lunch tray with seaweed soup, kimchi, greens and fried fish served at the rite" width="900" height="675" loading="lazy" /><span class="rb"><span class="part">Part 3</span><span class="t">The wind goddess and the haenyeo who pray to her</span></span></a>
+        </div>
+      </div>
+    </div>
+  </section>
+
   <section id="why">
     <div class="wrap split">
       <div>
@@ -286,7 +306,7 @@
         <div class="fact"><dt>How long</dt><dd>About 4 to 5 hours, from midday to late afternoon</dd></div>
         <div class="fact"><dt>Price</dt><dd>$100 per person, paid in full when you book</dd></div>
         <div class="fact"><dt>Language</dt><dd>The commentary is in Korean, and I interpret it into English</dd></div>
-        <div class="fact"><dt>Bookings close</dt><dd>20 March 2027</dd></div>
+        <div class="fact"><dt>Bookings close</dt><dd>20 March 2027, or earlier if all places are taken</dd></div>
       </dl>
     </div>
   </section>
@@ -303,7 +323,7 @@
           </li>
           <li>
             <h3>The ritual, explained</h3>
-            <p>Moon Bong-soon, a researcher of Jeju shamanic ritual and author of the Korean book 은퇴해녀의 불면증 ("A Retired Haenyeo's Insomnia"), explains what has happened so far and what is coming. I interpret into English.</p>
+            <p>Moon Bong-soon, a researcher of the haenyeo's shamanic rites and secretary general of the Jeju Chilmeoridang Yeongdeunggut Preservation Society, explains what has happened so far and what is coming. I interpret into English.</p>
           </li>
           <li>
             <h3>Watching quietly</h3>
@@ -338,7 +358,7 @@
           <h3>Included</h3>
           <ul>
             <li>The lunch the village shares during the ritual</li>
-            <li>Commentary by Moon Bong-soon</li>
+            <li>Commentary by Moon Bong-soon, a researcher of the haenyeo's shamanic rites and secretary general of the Jeju Chilmeoridang Yeongdeunggut Preservation Society</li>
             <li>My interpretation of the commentary and of what is happening during the ritual</li>
           </ul>
         </div>
@@ -375,10 +395,10 @@
       <h2>How booking works</h2>
       <div class="booking">
         <ul>
-          <li>You book and pay $100 per person online by card. You can book for friends in the same checkout.</li>
+          <li>You book and pay $100 per person online by card.</li>
           <li>Your place is confirmed when the payment goes through.</li>
           <li>After you book, I send the village name, the meeting point and how we meet, by email and WhatsApp. I keep the village name off this page out of respect for the community's privacy.</li>
-          <li>Bookings close on 20 March 2027.</li>
+          <li>Bookings close on 20 March 2027, or earlier if all places are taken.</li>
           <li>The rite goes ahead in rain, wind or snow.</li>
         </ul>
 
@@ -392,23 +412,6 @@
         </table>
         <p class="small">If the rite is called off because of a natural disaster, or if we cancel, you get back everything you paid, including the fee. Refunds go back to the same card within 14 days. The full <a href="/terms.html" target="_blank" rel="noopener">terms</a> apply.</p>
       </div>
-    </div>
-  </section>
-
-  <section id="read">
-    <div class="wrap">
-      <span class="eyebrow">Read and watch before you come</span>
-      <h2>More on Yeongdeunggut</h2>
-      <div class="reads">
-        <a href="https://vamosajeju.com/yeongdeunggut-jeju-wind-goddess-ritual/" target="_blank" rel="noopener"><span class="part">Part 1</span><span class="t">What Yeongdeunggut is, and why the date is 22 March</span></a>
-        <a href="https://vamosajeju.com/yeongdeunggut-ritual-steps-jeju/" target="_blank" rel="noopener"><span class="part">Part 2</span><span class="t">The ritual step by step, from the opening to the straw boat</span></a>
-        <a href="https://vamosajeju.com/jeju-wind-goddess-yeongdeung-haenyeo/" target="_blank" rel="noopener"><span class="part">Part 3</span><span class="t">The wind goddess and the haenyeo who pray to her</span></a>
-      </div>
-      <a class="watch" href="https://www.youtube.com/watch?v=FKvcYLFSojI" target="_blank" rel="noopener">
-        <span class="part">Watch on YouTube</span>
-        <span class="t">LAS ÚLTIMAS SIRENAS DE COREA: abuelas Haenyeo</span>
-        <span class="d">A Spanish-language documentary on the haenyeo by Lethal Crysis, filmed in part at the 2026 rite. I worked on it as the local coordinator.</span>
-      </a>
     </div>
   </section>
 
