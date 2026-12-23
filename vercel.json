@@ -4,6 +4,11 @@
       "source": "/founding-guests/payment",
       "destination": "/founding-guests/payment/",
       "permanent": false
+    },
+    {
+      "source": "/ydg2027",
+      "destination": "/ydg2027/",
+      "permanent": false
     }
   ]
 }

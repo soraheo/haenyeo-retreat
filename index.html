@@ -51,7 +51,8 @@
     { "@type": "Offer", "name": "The Sea Women Walk: half-day guided walk in Hado-ri", "price": "40000", "priceCurrency": "KRW", "category": "Half-day experience" },
     { "@type": "Offer", "name": "Private haenyeo tours on Jeju, on your own dates", "category": "Private tour" },
     { "@type": "AggregateOffer", "name": "Jeju Slowly: 5 Days, a retreat with the sea women (17-21 June 2027)", "lowPrice": "1971", "highPrice": "2190", "offerCount": "2", "priceCurrency": "USD", "category": "Group retreat" },
-    { "@type": "Offer", "name": "Jeju Slowly: Olle Walk with our podcast listeners (16-20 September 2027)", "category": "Group walk" }
+    { "@type": "Offer", "name": "Jeju Slowly: Olle Walk with our podcast listeners (16-20 September 2027)", "category": "Group walk" },
+    { "@type": "Offer", "name": "Yeongdeunggut 2027: a haenyeo village rite for the wind goddess (22 March 2027)", "price": "100", "priceCurrency": "USD", "category": "One-day experience", "url": "https://jejuslowly.com/ydg2027/" }
   ]
 }
 </script>
@@ -1037,6 +1038,17 @@
   .tabs-label { font-size: 14px; color: var(--text-muted); margin-bottom: 4px; }
   .journeys-intro { margin-bottom: 30px; }
   @media (max-width: 900px) { .prod-cards { grid-template-columns: 1fr; max-width: 520px; margin-left: auto; margin-right: auto; } }
+  /* One-off event card (Yeongdeunggut, 22 March 2027): spans the row, photo on the left */
+  .prod-card-wide { grid-column: 1 / -1; flex-direction: row; }
+  .prod-card-wide > img { width: 50%; aspect-ratio: auto; min-height: 320px; object-position: 50% 62%; }
+  .prod-card-wide .pc-body { justify-content: center; padding: 30px 36px; }
+  .prod-card-wide .pc-when { max-width: 46ch; }
+  .prod-card-wide .pc-price { margin-top: 4px; }
+  @media (max-width: 900px) {
+    .prod-card-wide { flex-direction: column; }
+    .prod-card-wide > img { width: 100%; aspect-ratio: 4 / 3; min-height: 0; }
+    .prod-card-wide .pc-body { padding: 22px 24px 24px; }
+  }
 
   /* 5 Days panel extras */
   .prod-offer { margin-top: 16px; max-width: 620px; font-size: 15px; line-height: 1.65; color: var(--soil); }
@@ -1149,10 +1161,23 @@
     <div class="journeys-intro" id="journeysIntro">
       <span class="eyebrow after-pilot">What we run</span>
       <h2 class="after-pilot">Ways to come</h2>
-      <p class="after-pilot">Most guests join the half-day walk or a private tour. In June we run our longer retreat, and in September an Olle walk with our podcast listeners.</p>
+      <p class="after-pilot">Most guests join the half-day walk or a private tour. On 22 March we spend one afternoon at a village rite for the wind goddess. In June we run our longer retreat, and in September an Olle walk with our podcast listeners.</p>
     </div>
 
     <div class="prod-cards">
+      <article class="prod-card prod-card-wide">
+        <img src="images/ydg-offerings.jpg" alt="Offerings of fruit, rice cakes and rice wine laid out by a black stone wall, with the sea behind" loading="lazy" />
+        <div class="pc-body">
+          <span class="pc-badge">One day only</span>
+          <span class="pc-kicker">Midday to late afternoon, Jeju's east coast</span>
+          <h3>Yeongdeunggut, the wind goddess rite</h3>
+          <p class="pc-when">Monday 22 March 2027. Lunch with a haenyeo village, then its farewell rite for the wind goddess, with the commentary interpreted into English</p>
+          <p class="pc-price">$100<span>per person, lunch included</span></p>
+          <div class="pc-actions">
+            <a class="btn btn-dark" href="ydg2027/">See the day and book</a>
+          </div>
+        </div>
+      </article>
       <article class="prod-card">
         <img src="images/walk-museum.jpg" alt="A small group at the Haenyeo Museum, gathered round a display case" loading="lazy" />
         <div class="pc-body">
@@ -1775,7 +1800,7 @@
 
       <details class="faq-item">
         <summary>What is your cancellation &amp; refund policy?</summary>
-        <div class="faq-a">We count the days to the start of your trip, from the day we receive your email (Korea time).<br><br><b>Retreats and other trips of one night or more:</b> 60 days or more before, a 100% refund except the payment processing fee. 59 to 30 days before, 80% of the total price. 29 to 15 days before, 50% of the total price. 14 days or less, or a no-show, no refund.<br><br><b>Private half-day and one-day tours:</b> 7 days or more before, a 100% refund except the payment processing fee. 6 to 2 days before, 50%. 1 day before, the same day, or a no-show, no refund. The Walk is booked on Airbnb and follows Airbnb's cancellation policy.<br><br>The payment processing fee is what the card or bank charges when you pay, which we cannot get back. If we cancel, you get back everything you paid, including the fee. The retreat runs with four guests or more, and you'll know by 15 March 2027. If fewer than four have booked, we cancel and you choose a full refund or new dates. You can change the name on a booking for free up to 14 days before the start. Refunds go back to the same payment method within 14 days. All bookings follow our special terms. Travel insurance is required, so your own flights and plans are covered.</div>
+        <div class="faq-a">We count the days to the start of your trip, from the day we receive your email (Korea time).<br><br><b>Retreats and other trips of one night or more:</b> 60 days or more before, a 100% refund except the payment processing fee. 59 to 30 days before, 80% of the total price. 29 to 15 days before, 50% of the total price. 14 days or less, or a no-show, no refund.<br><br><b>Private half-day and one-day tours, and Yeongdeunggut:</b> 7 days or more before, a 100% refund except the payment processing fee. 6 to 2 days before, 50%. 1 day before, the same day, or a no-show, no refund. The Walk is booked on Airbnb and follows Airbnb's cancellation policy.<br><br>The payment processing fee is what the card or bank charges when you pay, which we cannot get back. If we cancel, you get back everything you paid, including the fee. The retreat runs with four guests or more, and you'll know by 15 March 2027. If fewer than four have booked, we cancel and you choose a full refund or new dates. You can change the name on a booking for free up to 14 days before the start. Refunds go back to the same payment method within 14 days. All bookings follow our special terms. Travel insurance is required, so your own flights and plans are covered.</div>
       </details>
 
     </div>
@@ -1815,6 +1840,7 @@
               <option value="The Sea Women Walk">The Sea Women Walk</option>
               <option value="5 Days, June 2027">5 Days, June 2027</option>
               <option value="Olle Walk, September 2027">Olle Walk, September 2027</option>
+              <option value="Yeongdeunggut, 22 March 2027">Yeongdeunggut, 22 March 2027</option>
               <option value="Something else">Something else</option>
             </select>
           </div>
@@ -1896,6 +1922,7 @@
           <a href="#walk" data-tab="quiet">The Sea Women Walk</a>
           <a href="#5-days" data-tab="still">5 Days</a>
           <a href="#september" data-tab="deep">September Olle Walk</a>
+          <a href="ydg2027/">Yeongdeunggut, 22 March</a>
         </div>
         <div class="foot-col">
           <h5>Trade</h5>
@@ -2003,6 +2030,12 @@
     }
     window.addEventListener("wheel", stop, { passive: true });
     window.addEventListener("touchstart", stop, { passive: true });
+  }
+  // Other pages link to /?ask=<key>#apply (the Yeongdeunggut page uses ?ask=ydg).
+  const ASK_TOPICS = { ydg: "Yeongdeunggut, 22 March 2027" };
+  const askKey = new URLSearchParams(location.search).get("ask");
+  if (applySec && ASK_TOPICS[askKey]) {
+    window.addEventListener("load", () => goToForm(ASK_TOPICS[askKey]));
   }
   if (applySec) {
     document.querySelectorAll('a[href="#apply"]').forEach(a => {
