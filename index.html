@@ -642,6 +642,21 @@
   }
   .apply-fineprint .form-note a { color: rgba(255,255,255,0.85) !important; }
 
+  /* Direct contact under the form, for visitors who would rather not use it */
+  .apply-direct {
+    max-width: 640px; margin: 30px auto 0; position: relative;
+    display: flex; align-items: center; justify-content: center; gap: 18px;
+  }
+  .apply-direct .qr {
+    width: 96px; height: 96px; flex-shrink: 0; background: #fff;
+    padding: 7px; border-radius: var(--radius-sm); display: block;
+  }
+  .apply-direct .direct-text { font-size: 15px; line-height: 1.5; text-align: left; }
+  .apply-direct .direct-title { display: block; color: #fff; font-weight: 700; font-size: 17px; margin-bottom: 4px; }
+  .apply-direct a { color: var(--accent); font-weight: 700; text-decoration: none; }
+  .apply-direct a:hover { text-decoration: underline; }
+  .apply-direct .small { display: block; color: rgba(255,255,255,0.72); margin-top: 4px; font-size: 14px; }
+
   .form-card {
     background: var(--bg); color: var(--text);
     border-radius: var(--radius); padding: 44px;
@@ -1788,6 +1803,15 @@
         <div class="check">✓</div>
         <h3>Message sent</h3>
         <p>Thank you. I will reply by email within 48 hours. Please check your spam folder just in case.</p>
+      </div>
+    </div>
+
+    <div class="apply-direct">
+      <img class="qr" src="images/whatsapp-qr.svg" alt="Scan to message me on WhatsApp" width="96" height="96" loading="lazy" />
+      <div class="direct-text">
+        <span class="direct-title">Prefer email or WhatsApp?</span>
+        <a href="mailto:soraya@vamosajeju.com">soraya@vamosajeju.com</a>
+        <span class="small">Or scan the code to message me on WhatsApp.</span>
       </div>
     </div>
 
