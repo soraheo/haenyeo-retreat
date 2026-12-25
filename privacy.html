@@ -8,6 +8,7 @@
 <script>
   window.dataLayer = window.dataLayer || [];
   function gtag(){dataLayer.push(arguments);}
+  try{ if(localStorage.getItem('js-ck')==='no') gtag('consent','default',{ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied',analytics_storage:'denied'}); }catch(e){}
   gtag('js', new Date());
   gtag('config', 'AW-18260986935');
   gtag('config', 'G-1S1X72ZY3Y');
@@ -61,7 +62,8 @@
       <li>To plan your experience safely (for example food, mobility or medical needs).</li>
       <li>To keep the records a registered travel business in Korea is required to keep.</li>
     </ul>
-    <p>We do not sell your information. We use Google Analytics and Google Ads measurement on the site to understand how visitors arrive; these do not receive your form details.</p>
+    <p>We do not sell your information. We use Google Analytics and Google Ads measurement on the site to understand how visitors arrive; these set cookies and may receive your IP address, and they do not receive your form details.</p>
+    <p>If you would rather not be counted, press "Decline" on the notice at the bottom of the page, or press here: <button type="button" class="ck-link" data-ck-no>Decline Google cookies</button><span class="ck-done" hidden> Done. Your visits in this browser are no longer counted.</span> You can also block cookies in your browser settings.</p>
 
     <h2>Sensitive information</h2>
     <p>Health, mobility and food details are used only to prepare for your retreat and are shared with a hotel or restaurant only as far as needed (for example an allergy). By giving them to us, you consent to our using them for this purpose. You may ask us to delete them at any time.</p>
@@ -80,5 +82,46 @@
     <p>Email: <a href="mailto:soraya@vamosajeju.com">soraya@vamosajeju.com</a></p>
 
   </div>
+<style>
+.ck{position:fixed;left:20px;bottom:20px;z-index:9000;max-width:340px;background:#FBFAF3;color:#1C1B1B;border:1px solid #C9C8C3;border-radius:14px;padding:14px 16px;box-shadow:0 4px 16px rgba(28,27,27,.18);font-size:14px;line-height:1.45}
+.ck[hidden]{display:none}
+.ck p{margin:0 0 10px}
+.ck a{color:#9E532E;text-decoration:underline}
+.ck-b{display:flex;gap:8px}
+.ck-b button{flex:1;font:inherit;font-weight:600;padding:8px 12px;border-radius:999px;border:1px solid #1C1B1B;background:transparent;color:#1C1B1B;cursor:pointer}
+.ck-b #ckOk{background:#1C1B1B;color:#FBFAF3}
+.ck-link{font:inherit;color:#9E532E;text-decoration:underline;background:none;border:0;padding:0;cursor:pointer}
+@media(max-width:760px){.ck{left:12px;right:12px;max-width:none}}
+</style>
+<div class="ck" id="ck" role="region" aria-label="Cookie notice" hidden>
+  <p>We use Google cookies to count visits and measure our ads. <a href="/privacy.html">More information</a></p>
+  <div class="ck-b"><button type="button" id="ckNo">Decline</button><button type="button" id="ckOk">OK</button></div>
+</div>
+<script>
+(function(){
+  var K='js-ck', box=document.getElementById('ck');
+  function get(){try{return localStorage.getItem(K);}catch(e){return null;}}
+  function set(v){try{localStorage.setItem(K,v);}catch(e){}}
+  function no(){
+    set('no');
+    if(typeof gtag==='function') gtag('consent','update',{ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied',analytics_storage:'denied'});
+    var h=location.hostname.replace(/^www\./,'');
+    document.cookie.split(';').forEach(function(c){
+      var n=c.split('=')[0].trim();
+      if(/^(_ga|_gcl|_gac)/.test(n)){
+        document.cookie=n+'=; Max-Age=0; path=/';
+        document.cookie=n+'=; Max-Age=0; path=/; domain=.'+h;
+      }
+    });
+    if(box) box.hidden=true;
+  }
+  if(box && !get()) box.hidden=false;
+  document.getElementById('ckNo').addEventListener('click',no);
+  document.getElementById('ckOk').addEventListener('click',function(){set('ok');box.hidden=true;});
+  Array.prototype.forEach.call(document.querySelectorAll('[data-ck-no]'),function(el){
+    el.addEventListener('click',function(){no();var d=el.parentNode.querySelector('.ck-done');if(d)d.hidden=false;});
+  });
+})();
+</script>
 </body>
 </html>
