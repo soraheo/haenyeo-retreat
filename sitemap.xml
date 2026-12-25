@@ -1,27 +1,27 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
-    <loc>https://jejuslowly.com/</loc>
+    <loc>https://www.jejuslowly.com/</loc>
     <changefreq>monthly</changefreq>
     <priority>1.0</priority>
   </url>
   <url>
-    <loc>https://jejuslowly.com/ydg2027/</loc>
+    <loc>https://www.jejuslowly.com/ydg2027/</loc>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://jejuslowly.com/travel-advisors/</loc>
+    <loc>https://www.jejuslowly.com/travel-advisors/</loc>
     <changefreq>monthly</changefreq>
     <priority>0.5</priority>
   </url>
   <url>
-    <loc>https://jejuslowly.com/privacy.html</loc>
+    <loc>https://www.jejuslowly.com/privacy.html</loc>
     <changefreq>yearly</changefreq>
     <priority>0.3</priority>
   </url>
   <url>
-    <loc>https://jejuslowly.com/terms.html</loc>
+    <loc>https://www.jejuslowly.com/terms.html</loc>
     <changefreq>yearly</changefreq>
     <priority>0.3</priority>
   </url>
