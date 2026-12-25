@@ -9,6 +9,11 @@
       "source": "/ydg2027",
       "destination": "/ydg2027/",
       "permanent": false
+    },
+    {
+      "source": "/travel-advisors",
+      "destination": "/travel-advisors/",
+      "permanent": false
     }
   ]
 }

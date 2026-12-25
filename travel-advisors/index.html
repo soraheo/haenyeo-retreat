@@ -1,0 +1,398 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=AW-18260986935"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'AW-18260986935');
+  gtag('config', 'G-1S1X72ZY3Y');
+  gtag('config', 'AW-18368598865');
+
+  // GA4 click events (no personal data), same names as the home page.
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest && e.target.closest('a');
+    if (!a) return;
+    var href = a.getAttribute('href') || '';
+    var label = (a.textContent || '').replace(/\s+/g, ' ').trim().slice(0, 60);
+    var p = { link_text: label, page_section: (a.closest('section[id]') || {}).id || '', product: 'travel_advisors' };
+    if (href.indexOf('#quote') > -1) { gtag('event', 'inquiry_click', p); }
+    else if (href.indexOf('mailto:') === 0) { p.channel = 'email'; gtag('event', 'contact_click', p); }
+  }, true);
+</script>
+<title>For Travel Advisors and Operators: Haenyeo Tours on Jeju | Jeju Slowly</title>
+<meta name="description" content="Haenyeo walks, private days and a retreat on Jeju for your clients, run by Vamos Travel Korea, a registered and bonded travel agency in Korea. Send your group's details and get a quote within two business days." />
+<link rel="canonical" href="https://jejuslowly.com/travel-advisors/" />
+<meta name="robots" content="index, follow" />
+
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="Jeju Slowly" />
+<meta property="og:title" content="For travel advisors and operators: haenyeo tours on Jeju" />
+<meta property="og:description" content="Walks, private days and a retreat with Jeju's sea women, planned around your clients' dates. Send your group's details and get a quote within two business days." />
+<meta property="og:url" content="https://jejuslowly.com/travel-advisors/" />
+
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif:wght@400;500;600;700&family=Noto+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+<link rel="icon" type="image/png" sizes="32x32" href="/assets/brand/favicon-32.png" />
+<link rel="icon" type="image/png" sizes="16x16" href="/assets/brand/favicon-16.png" />
+<link rel="apple-touch-icon" sizes="180x180" href="/assets/brand/apple-touch-icon.png" />
+<meta name="theme-color" content="#FBFAF3" />
+
+<style>
+  :root {
+    --soil: #3F2B25; --basalt: #1C1B1B; --buckwheat: #FBFAF3; --tangerine: #E87A43;
+    --mugwort: #709370; --sand: #E0CDB3; --n100: #E2E1DB; --n600: #666563;
+    --tangerine-text: #9E532E; /* small orange text on light backgrounds */
+    --line: rgba(63,43,37,0.14);
+    --radius: 14px; --radius-sm: 10px;
+    --maxw: 1100px; --gutter: clamp(20px, 6.1vw, 88px);
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body { font-family: "Noto Sans", system-ui, sans-serif; background: var(--buckwheat); color: var(--basalt); line-height: 1.7; font-size: 16.5px; -webkit-font-smoothing: antialiased; }
+  h1, h2, h3 { font-family: "Noto Serif", Georgia, serif; font-weight: 600; line-height: 1.18; letter-spacing: -0.01em; color: var(--soil); }
+  img { display: block; max-width: 100%; height: auto; }
+  a { color: inherit; }
+  .wrap { width: 100%; max-width: calc(var(--maxw) + 2 * var(--gutter)); margin: 0 auto; padding: 0 var(--gutter); }
+  .eyebrow { font-family: "Noto Serif", Georgia, serif; font-size: 15px; font-weight: 500; color: var(--tangerine-text); display: block; margin-bottom: 8px; }
+  p + p { margin-top: 14px; }
+
+  .btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; font-weight: 600; font-size: 15.5px; line-height: 1; text-decoration: none; white-space: nowrap; padding: 15px 26px; border-radius: 999px; border: 1.5px solid transparent; transition: background .18s ease, color .18s ease, border-color .18s ease; }
+  .btn-dark { background: var(--basalt); color: var(--buckwheat); border-color: var(--basalt); }
+  .btn-dark:hover { background: var(--soil); border-color: var(--soil); }
+
+  /* top bar */
+  .topbar { position: sticky; top: 0; z-index: 60; background: rgba(251,250,243,0.92); backdrop-filter: blur(12px); border-bottom: 1px solid var(--line); }
+  .topbar-inner { display: flex; align-items: center; justify-content: space-between; height: 64px; gap: 16px; }
+  .brand-mark { line-height: 0; }
+  .brand-mark img { height: 30px; width: auto; }
+  .top-links { display: flex; align-items: center; gap: 18px; }
+  .top-links .home { font-size: 14px; font-weight: 600; color: var(--n600); text-decoration: none; white-space: nowrap; }
+  .top-links .home:hover { color: var(--soil); }
+  .top-links .btn { padding: 10px 20px; font-size: 14px; }
+  @media (max-width: 480px) { .top-links .home { display: none; } }
+
+  /* hero */
+  .hero { padding: 56px 0 0; }
+  .hero h1 { font-size: clamp(34px, 4.6vw, 52px); max-width: 20ch; }
+  .hero .sub { font-family: "Noto Serif", Georgia, serif; font-size: clamp(18px, 2vw, 21px); line-height: 1.5; color: var(--soil); margin-top: 16px; max-width: 52ch; }
+  .hero-facts { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 24px; }
+  .hero-facts span { font-size: 14px; font-weight: 600; color: var(--soil); background: var(--sand); padding: 7px 14px; border-radius: 999px; }
+
+  /* two columns: what we run on the left, the quote form on the right */
+  .ta-grid { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: 52px; align-items: start; padding-top: 56px; }
+  .ta-grid .quote { width: 100%; max-width: 480px; justify-self: end; }
+  @media (max-width: 900px) { .ta-grid { grid-template-columns: 1fr; gap: 48px; } .ta-grid .quote { max-width: none; } }
+  .ta-main section + section { margin-top: 48px; padding-top: 44px; border-top: 1px solid var(--line); }
+  .ta-main h2 { font-size: clamp(26px, 3vw, 32px); margin-bottom: 16px; }
+
+  .runs { display: grid; gap: 12px; }
+  .run { background: #fff; border: 1px solid var(--n100); border-radius: var(--radius); padding: 20px 22px; }
+  .run h3 { font-size: 19px; margin-bottom: 6px; }
+  .run p { font-size: 15.5px; color: #3b3a39; }
+  .run a { color: var(--tangerine-text); font-weight: 600; text-underline-offset: 3px; }
+
+  table.company { width: 100%; border-collapse: separate; border-spacing: 0; background: #fff; border: 1px solid var(--n100); border-radius: var(--radius); overflow: hidden; font-size: 15.5px; }
+  table.company th, table.company td { text-align: left; vertical-align: top; padding: 14px 18px; border-bottom: 1px solid var(--n100); }
+  table.company tr:last-child th, table.company tr:last-child td { border-bottom: 0; }
+  table.company th { width: 36%; background: var(--sand); color: var(--soil); font-weight: 700; }
+  @media (max-width: 520px) { table.company th, table.company td { display: block; width: 100%; } table.company th { border-bottom: 0; padding-bottom: 6px; } table.company td { padding-top: 10px; } }
+
+  .steps { list-style: none; counter-reset: s; margin-top: 18px; }
+  .steps li { counter-increment: s; position: relative; padding: 0 0 20px 52px; }
+  .steps li:last-child { padding-bottom: 0; }
+  .steps li::before { content: counter(s); position: absolute; left: 0; top: 0; width: 34px; height: 34px; border-radius: var(--radius-sm); background: var(--soil); color: var(--buckwheat); font-family: "Noto Serif", Georgia, serif; font-weight: 600; display: grid; place-items: center; }
+  .steps b { color: var(--soil); }
+
+  /* quote form */
+  .quote { background: #fff; border: 1px solid var(--n100); border-radius: var(--radius); padding: 30px 30px 32px; scroll-margin-top: 84px; }
+  .quote h2 { font-size: clamp(24px, 2.6vw, 28px); }
+  .quote .req-note { font-size: 14px; color: var(--n600); margin-top: 6px; }
+  .req { color: var(--tangerine-text); }
+  .direct { display: flex; align-items: center; gap: 16px; background: var(--sand); border-radius: var(--radius-sm); padding: 14px 16px; margin: 20px 0 24px; }
+  .direct .qr { width: 92px; height: 92px; flex-shrink: 0; background: #fff; padding: 6px; border-radius: 8px; }
+  .direct-text { font-size: 15px; line-height: 1.55; color: var(--soil); }
+  .direct-text b { display: block; }
+  .direct-text a { font-weight: 700; text-underline-offset: 3px; overflow-wrap: anywhere; }
+  @media (max-width: 520px) { .direct { padding: 12px; gap: 12px; } .direct .qr { width: 68px; height: 68px; padding: 5px; } .direct-text { font-size: 14px; } }
+  .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 18px 16px; }
+  .field { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
+  .field.full { grid-column: 1 / -1; }
+  @media (max-width: 520px) { .form-grid { grid-template-columns: 1fr; } .field.full { grid-column: auto; } .quote { padding: 24px 20px 26px; } }
+  .field label { font-size: 14px; font-weight: 700; color: var(--soil); }
+  .field input, .field select, .field textarea { font-family: "Noto Sans", system-ui, sans-serif; font-size: 16px; padding: 12px 14px; border-radius: var(--radius-sm); border: 1.5px solid var(--line); background: var(--buckwheat); color: var(--basalt); width: 100%; transition: border .18s ease, box-shadow .18s ease; }
+  .field textarea { resize: vertical; min-height: 170px; line-height: 1.55; }
+  .field input:focus, .field select:focus, .field textarea:focus { outline: none; border-color: var(--tangerine); box-shadow: 0 0 0 3px rgba(232,122,67,0.22); }
+  .field .hint { font-size: 13px; color: var(--n600); }
+  .tell { list-style: none; margin: 2px 0 6px; font-size: 14.5px; color: #3b3a39; }
+  .tell li { position: relative; padding-left: 18px; margin-bottom: 4px; line-height: 1.5; }
+  .tell li::before { content: ""; position: absolute; left: 3px; top: 9px; width: 6px; height: 6px; border-radius: 50%; background: var(--mugwort); }
+  .btn-submit { width: 100%; margin-top: 22px; font-family: "Noto Sans", system-ui, sans-serif; font-weight: 700; font-size: 16.5px; background: var(--tangerine); color: var(--basalt); border: none; cursor: pointer; padding: 16px 28px; border-radius: 999px; transition: background .18s ease, opacity .2s; }
+  .btn-submit:hover { background: #DE6C33; }
+  .btn-submit:disabled { opacity: 0.6; cursor: not-allowed; }
+  .form-note { margin-top: 14px; font-size: 13px; color: var(--n600); }
+  .form-note a { color: var(--tangerine-text); font-weight: 700; }
+  .form-success { display: none; text-align: center; padding: 26px 6px 6px; }
+  .form-success.show { display: block; }
+  .form-success .check { width: 52px; height: 52px; margin: 0 auto 14px; border-radius: 50%; background: var(--mugwort); color: #fff; font-size: 26px; display: grid; place-items: center; }
+  .form-success h3 { font-size: 22px; margin-bottom: 6px; }
+
+  footer { margin-top: 88px; background: var(--basalt); color: rgba(251,250,243,0.72); padding: 48px 0 36px; font-size: 14px; }
+  .foot-row { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 28px; align-items: flex-start; }
+  .foot-brand img.logo { height: 32px; width: auto; }
+  .foot-contact { margin-top: 18px; display: flex; align-items: center; gap: 14px; }
+  .foot-contact .qr { width: 80px; height: 80px; background: #fff; padding: 7px; border-radius: var(--radius-sm); }
+  .foot-contact a { display: block; color: var(--tangerine); font-weight: 700; text-decoration: none; }
+  .foot-contact a + a { margin-top: 4px; }
+  .foot-contact .small { display: block; font-size: 12px; color: rgba(255,255,255,0.6); margin-top: 4px; }
+  .foot-links a { display: block; color: rgba(255,255,255,0.8); text-decoration: none; margin-bottom: 9px; }
+  .foot-links a:hover { color: var(--tangerine); }
+  .foot-reg { margin-top: 28px; padding-top: 20px; border-top: 1px solid rgba(255,255,255,0.12); font-size: 12px; line-height: 1.7; color: rgba(255,255,255,0.55); }
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="wrap topbar-inner">
+    <a href="/" class="brand-mark" aria-label="Jeju Slowly home"><img src="/assets/brand/jejuslowly-logo.svg" alt="Jeju Slowly" width="177" height="30" /></a>
+    <div class="top-links">
+      <a class="home" href="/#retreats">All tours</a>
+      <a class="btn btn-dark" href="#quote">Request a quote</a>
+    </div>
+  </div>
+</header>
+
+<main>
+  <div class="hero">
+    <div class="wrap">
+      <span class="eyebrow">For travel advisors and operators</span>
+      <h1>Haenyeo tours on Jeju, for your clients</h1>
+      <p class="sub">I run walks, private days and a retreat with Jeju's sea women, and I plan them around your clients' dates and group size. Tell me about the group and I send a quote for it by email.</p>
+      <div class="hero-facts">
+        <span>Registered travel agency in Korea</span>
+        <span>Bonded with SGI Seoul Guarantee</span>
+        <span>Guiding in English and Spanish</span>
+        <span>Quotes within two business days</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="wrap ta-grid">
+    <div class="ta-main">
+      <section id="what">
+        <h2>What I run</h2>
+        <div class="runs">
+          <div class="run">
+            <h3>The Sea Women Walk</h3>
+            <p>Half a day in Hado-ri, about 3 hours: the Haenyeo Museum, the sumbisori trail the divers walked to the sea, and tea by the shore. Flat and unhurried, with no diving. It runs as a small group, or privately on your clients' date.</p>
+          </div>
+          <div class="run">
+            <h3>Private haenyeo day</h3>
+            <p>A half or full day with the haenyeo on your clients' dates, in English or Spanish, planned around the group. Your clients meet the divers in their own village, through the haenyeo school where I train.</p>
+          </div>
+          <div class="run">
+            <h3>5 Days, 17-21 June 2027</h3>
+            <p>Our signature retreat for 4 to 10 guests. Four nights from the east coast to the west, with all meals, the Haenyeo Museum, a long talk with the haenyeo and a half-day temple stay. <a href="/#5-days">See the five days</a></p>
+          </div>
+          <div class="run">
+            <h3>Groups traveling in Spanish</h3>
+            <p>For groups from Spain and Latin America I plan full Korea itineraries with Seoul, Jeju and Busan. The details are on our Spanish site. <a href="https://www.vamostravelkorea.com/agencias.html" target="_blank" rel="noopener">Para agencias de viajes</a></p>
+          </div>
+        </div>
+      </section>
+
+      <section id="company">
+        <h2>Company details</h2>
+        <table class="company">
+          <tr><th scope="row">Company</th><td>Vamos Travel Korea (바모스 트레블 코리아)</td></tr>
+          <tr><th scope="row">Travel agency registration</th><td>General travel business No. 2026-000011, Gimpo City Hall, South Korea</td></tr>
+          <tr><th scope="row">Business registration</th><td>522-50-01130</td></tr>
+          <tr><th scope="row">Guarantee</th><td>SGI Seoul Guarantee Insurance bond for KRW 50 million, valid until July 2027</td></tr>
+          <tr><th scope="row">Guide</th><td>Korea's national tourist guide license in English and Spanish. More than 5,000 travelers guided</td></tr>
+          <tr><th scope="row">Recognition</th><td>Selected for the 18th Tourism Venture Program, Korea Tourism Organization (2026)</td></tr>
+        </table>
+      </section>
+
+      <section id="how">
+        <h2>How it works</h2>
+        <p>Every group gets its own quote. You tell me about the trip and I price it for those dates and that number of travelers, at a trade rate. Your selling price is yours to set.</p>
+        <ol class="steps">
+          <li><b>You tell me about the group</b> in the form: dates, number of travelers, what they want to see and the hotel level. Add your agency's accreditation or registration if you have one.</li>
+          <li><b>I look at your agency.</b> I check the accreditation or registration and your website before I send anything.</li>
+          <li><b>I send the quote for that group</b> by email within two business days. It has the plan day by day, what is included, and the payment and cancellation terms.</li>
+        </ol>
+      </section>
+    </div>
+
+    <aside class="quote" id="quote">
+      <h2>Request a quote for a group</h2>
+      <p class="req-note">Fields marked <span class="req">*</span> are required.</p>
+
+      <div class="direct">
+        <img class="qr" src="/images/whatsapp-qr.svg" alt="Scan to message Soraya on WhatsApp" width="92" height="92" />
+        <div class="direct-text">
+          <b>Prefer to write directly?</b>
+          Email: <a href="mailto:soraya@vamosajeju.com">soraya@vamosajeju.com</a><br />
+          WhatsApp: scan the code.
+        </div>
+      </div>
+
+      <form id="quoteForm" novalidate>
+        <div class="form-grid">
+          <div class="field full">
+            <label for="q-agency">Agency name <span class="req">*</span></label>
+            <input id="q-agency" name="agency" type="text" required autocomplete="organization" />
+          </div>
+          <div class="field">
+            <label for="q-country">Country <span class="req">*</span></label>
+            <input id="q-country" name="country" type="text" required autocomplete="country-name" />
+          </div>
+          <div class="field">
+            <label for="q-site">Website</label>
+            <input id="q-site" name="website" type="text" inputmode="url" placeholder="https://" autocomplete="url" />
+          </div>
+          <div class="field full">
+            <label for="q-accred">Accreditation or registration</label>
+            <input id="q-accred" name="accreditation" type="text" />
+            <span class="hint">IATA, CLIA, ASTA, ABTA, your host agency, or a national travel agency registration.</span>
+          </div>
+          <div class="field">
+            <label for="q-name">Your name and role <span class="req">*</span></label>
+            <input id="q-name" name="contact" type="text" required autocomplete="name" />
+          </div>
+          <div class="field">
+            <label for="q-email">Agency email <span class="req">*</span></label>
+            <input id="q-email" name="email" type="email" required autocomplete="email" />
+          </div>
+          <div class="field">
+            <label for="q-phone">Phone or WhatsApp</label>
+            <input id="q-phone" name="phone" type="tel" autocomplete="tel" />
+          </div>
+          <div class="field">
+            <label for="q-type">Type of agency</label>
+            <select id="q-type" name="type">
+              <option value="" selected>Choose</option>
+              <option>Travel advisor</option>
+              <option>Tour operator</option>
+              <option>Online travel agency</option>
+              <option>DMC</option>
+              <option>Other</option>
+            </select>
+          </div>
+          <div class="field full">
+            <label for="q-group">About the group <span class="req">*</span></label>
+            <ul class="tell">
+              <li>Dates or approximate month, and how many days on Jeju</li>
+              <li>Number of travelers, and whether someone from your agency travels with them</li>
+              <li>Language: English or Spanish</li>
+              <li>What you need: a full program, or guide and vehicle only</li>
+              <li>Hotel: 3, 4 or 5 stars, twin or single rooms. Tell me if you book the hotel yourself</li>
+              <li>How the group arrives on Jeju, and where they stay if that is already set</li>
+              <li>Interests of the group and approximate age</li>
+              <li>Meals to include</li>
+            </ul>
+            <textarea id="q-group" name="group" required placeholder="Write what you already know. We can settle the rest by email."></textarea>
+          </div>
+        </div>
+        <button type="submit" class="btn-submit" id="quoteBtn">Request a quote</button>
+        <p class="form-note">By sending, you agree to our <a href="/privacy.html">Privacy Policy</a>. We use your details only to reply to you and prepare your quote.</p>
+      </form>
+      <div class="form-success" id="quoteDone" tabindex="-1">
+        <div class="check">✓</div>
+        <h3>Request sent</h3>
+        <p>Thank you. I will reply by email within two business days. Please check your spam folder just in case.</p>
+      </div>
+    </aside>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot-row">
+      <div class="foot-brand">
+        <img class="logo" src="/assets/brand/jejuslowly-logo-white.svg" alt="Jeju Slowly" width="188" height="32" loading="lazy" />
+        <div class="foot-contact">
+          <img class="qr" src="/images/whatsapp-qr.svg" alt="Scan to message us on WhatsApp" width="80" height="80" loading="lazy" />
+          <div>
+            <a href="mailto:soraya@vamosajeju.com">soraya@vamosajeju.com</a>
+            <a href="https://instagram.com/soraya.jeju" target="_blank" rel="noopener">Instagram @soraya.jeju</a>
+            <span class="small">Scan the code to chat with us on WhatsApp</span>
+          </div>
+        </div>
+      </div>
+      <div class="foot-links">
+        <a href="/">Jeju Slowly home</a>
+        <a href="/#retreats">All tours</a>
+        <a href="/terms.html">Terms &amp; Booking</a>
+        <a href="/privacy.html">Privacy Policy</a>
+      </div>
+    </div>
+    <p class="foot-reg">Vamos Travel Korea. Selected for the 18th Tourism Venture Program, Korea Tourism Organization (2026). Business Registration No. 522-50-01130 | Tourism Business Registration No. 제2026-000011호 | 경기도 김포시 사우중로74번길 7, 펠리스 205-143호 (사우동) | Bonded through SGI Seoul Guarantee Insurance</p>
+  </div>
+</footer>
+
+<script>
+  /* Quote requests post to the same Google Form as the home page's message form
+     (it logs to a Google Sheet and emails Soraya from her own account).
+     That form has only name, email, phone, nationality, guests and one long answer,
+     so the agency fields ride at the top of the long answer.
+     The form requires a phone answer: "not given" is sent when the field is empty.
+     The response is opaque (no-cors), so success is shown optimistically. After any change
+     to the fields, send one real request and check that it reached the sheet. */
+  const GOOGLE_ENDPOINT = "https://docs.google.com/forms/d/e/1FAIpQLSfjHdmIIUQrdv90XhArYnx4VFqynShBwxDPCwWYkgwDN-lQGA/formResponse";
+  const ENTRY = {
+    name: "entry.705530326", email: "entry.1587602688", phone: "entry.1078040968",
+    nationality: "entry.1849905841", guests: "entry.1601676240", motivation: "entry.28239273"
+  };
+
+  const form = document.getElementById("quoteForm");
+  const btn = document.getElementById("quoteBtn");
+  const done = document.getElementById("quoteDone");
+  const val = n => (form.elements[n] ? form.elements[n].value.trim() : "");
+
+  function buildParams() {
+    const top = ["Interested in: Travel advisors and operators (quote request)", "Agency: " + val("agency"), "Country: " + val("country")];
+    if (val("website")) top.push("Website: " + val("website"));
+    if (val("accreditation")) top.push("Accreditation or registration: " + val("accreditation"));
+    if (val("type")) top.push("Type of agency: " + val("type"));
+    top.push("Contact: " + val("contact"));
+    const p = new URLSearchParams();
+    p.append(ENTRY.name, val("contact") + " (" + val("agency") + ")");
+    p.append(ENTRY.email, val("email"));
+    p.append(ENTRY.phone, val("phone") || "not given");
+    p.append(ENTRY.nationality, val("country"));
+    p.append(ENTRY.guests, "");
+    p.append(ENTRY.motivation, top.join("\n") + "\n\nAbout the group:\n" + val("group"));
+    return p;
+  }
+
+  form.addEventListener("submit", async (e) => {
+    e.preventDefault();
+    if (!form.reportValidity()) {
+      // On mobile the native validation bubble often does not show: go to the first missing field.
+      const first = [...form.elements].find(el => el.willValidate && !el.checkValidity());
+      if (first) { first.scrollIntoView({ behavior: "smooth", block: "center" }); setTimeout(() => first.focus({ preventScroll: true }), 300); }
+      return;
+    }
+    btn.disabled = true; btn.textContent = "Sending…";
+    try {
+      await fetch(GOOGLE_ENDPOINT, { method: "POST", body: buildParams(), mode: "no-cors" });
+      if (typeof gtag === "function") gtag("event", "generate_lead", { product: "travel_advisors" });
+      form.style.display = "none";
+      done.classList.add("show");
+      done.scrollIntoView({ behavior: "smooth", block: "center" });
+      form.reset();
+    } catch (err) {
+      console.error(err);
+      btn.disabled = false; btn.textContent = "Request a quote";
+      alert("Something went wrong sending your request. Please email Soraya directly at soraya@vamosajeju.com.");
+    }
+  });
+</script>
+</body>
+</html>
